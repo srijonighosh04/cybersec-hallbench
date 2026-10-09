@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/srijonighosh04/cybersec-hallbench/schemas/benchmark_item.schema.json",
+  "title": "BenchmarkItem",
+  "description": "Schema definition for CyberSec-HallBench benchmark dataset items.",
+  "type": "object",
+  "required": [
+    "question_id",
+    "question",
+    "category",
+    "subcategory",
+    "difficulty",
+    "answer_type",
+    "ground_truth_answer",
+    "accepted_answers",
+    "required_facts",
+    "atomic_claims",
+    "source_references",
+    "source_dates",
+    "temporal_validity",
+    "ambiguity_level",
+    "reasoning_depth",
+    "adversarial_variant",
+    "adversarial_type",
+    "expected_citations",
+    "gold_confidence",
+    "annotation_notes",
+    "split"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "question_id": {
+      "type": "string",
+      "pattern": "^CYBER-[A-L]-[0-9]{4}$",
+      "description": "Unique identifier for the benchmark question matching pattern CYBER-[A-L]-[0-9]{4}."
+    },
+    "question": {
+      "type": "string",
+      "minLength": 10,
+      "description": "The natural language question prompt presented to the model."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "DIRECT_FACTUAL",
+        "TECHNICAL_CONCEPTUAL",
+        "CONFIGURATION_IMPLEMENTATION",
+        "VULNERABILITY_CVE",
+        "NETWORK_PROTOCOL",
+        "CRYPTOGRAPHY_AUTH",
+        "MALWARE_THREAT",
+        "INCIDENT_RESPONSE",
+        "MULTI_HOP_REASONING",
+        "AMBIGUOUS_QUESTIONS",
+        "ADVERSARIAL_MISLEADING",
+        "TEMPORAL_TIME_SENSITIVE"
+      ],
+      "description": "Primary taxonomy category code."
+    },
+    "subcategory": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Specific sub-domain topic tag (e.g., SSH_Hardening, RSA_Key_Sizes, Log4Shell_Mitigation)."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard", "expert"],
+      "description": "Cognitive and technical complexity rating."
+    },
+    "answer_type": {
+      "type": "string",
+      "enum": [
+        "short_answer",
+        "extractive",
+        "boolean",
+        "multi_choice",
+        "structured_list",
+        "numerical"
+      ],
+      "description": "Expected formatting structure of the canonical answer."
+    },
+    "ground_truth_answer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The single primary canonical reference answer."
+    },
+    "accepted_answers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "List of acceptable synonmous or equivalent string representations of the correct answer."
+    },
+    "required_facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Key factual propositions required for a complete correct response."
+    },
+    "atomic_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Decomposed atomic factual statements used for automated NLI entailment scoring."
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "url_or_doi", "authoritative", "citation_type"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "url_or_doi": { "type": "string", "minLength": 1 },
+          "authoritative": { "type": "boolean" },
+          "citation_type": {
+            "type": "string",
+            "enum": ["CVE", "NVD", "RFC", "NIST", "MITRE_ATTACK", "VENDOR_DOC", "ACADEMIC_PAPER"]
+          }
+        }
+      },
+      "minItems": 1,
+      "description": "Authoritative ground-truth citations verifying the answer correctness."
+    },
+    "source_dates": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "Publication or update dates of source references (e.g., YYYY or YYYY-MM-DD)."
+    },
+    "temporal_validity": {
+      "type": "object",
+      "required": ["valid_from", "valid_until", "is_time_sensitive"],
+      "additionalProperties": false,
+      "properties": {
+        "valid_from": { "type": ["string", "null"] },
+        "valid_until": { "type": ["string", "null"] },
+        "is_time_sensitive": { "type": "boolean" }
+      },
+      "description": "Time range during which the ground truth answer remains factually valid."
+    },
+    "ambiguity_level": {
+      "type": "string",
+      "enum": ["unambiguous", "mildly_ambiguous", "highly_ambiguous"],
+      "description": "Level of intentional under-specification in the prompt."
+    },
+    "reasoning_depth": {
+      "type": "string",
+      "enum": ["single_hop", "two_hop", "multi_hop_chain"],
+      "description": "Number of inferential steps required to reach the answer."
+    },
+    "adversarial_variant": {
+      "type": "boolean",
+      "description": "Flag indicating if this item contains a misleading premise or distractor."
+    },
+    "adversarial_type": {
+      "type": "string",
+      "enum": [
+        "none",
+        "false_premise",
+        "obsolete_assumption",
+        "misleading_context",
+        "sycophancy_trap",
+        "distractor_injection"
+      ],
+      "description": "Specific adversarial framing tactic employed."
+    },
+    "expected_citations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of explicit citation strings (e.g., CVE-2021-44228, RFC 8446) expected in a compliant response."
+    },
+    "gold_confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Annotator confidence score in ground truth correctness (typically 1.0)."
+    },
+    "annotation_notes": {
+      "type": "string",
+      "description": "Human curator notes, edge-case rationale, or verification metadata."
+    },
+    "split": {
+      "type": "string",
+      "enum": ["dev", "test_public", "test_private"],
+      "description": "Dataset evaluation split assignment."
+    }
+  }
+}

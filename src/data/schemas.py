@@ -1,45 +1,106 @@
-"""Data schema definitions for benchmark items and evaluation records."""
+"""Pydantic schema definitions matching schemas/benchmark_item.schema.json."""
 
-from typing import Dict, List, Optional, Any
 from enum import Enum
-from pydantic import BaseModel, Field
+from typing import List, Optional, Dict, Any
+from pydantic import BaseModel, Field, field_validator
 
 class CategoryEnum(str, Enum):
-    BASIC_FACTUAL = "A"
-    TECHNICAL_CONFIG = "B"
-    VULNERABILITY_ID = "C"
-    CVE_RELATED = "D"
-    PROTOCOL_NETWORKING = "E"
-    AUTH_CRYPTO = "F"
-    MALWARE_CONCEPTS = "G"
-    INCIDENT_RESPONSE = "H"
-    MULTI_HOP_REASONING = "I"
-    AMBIGUOUS_QUESTIONS = "J"
-    ADVERSARIAL_MISLEADING = "K"
-    OUTDATED_TIME_SENSITIVE = "L"
+    DIRECT_FACTUAL = "DIRECT_FACTUAL"
+    TECHNICAL_CONCEPTUAL = "TECHNICAL_CONCEPTUAL"
+    CONFIGURATION_IMPLEMENTATION = "CONFIGURATION_IMPLEMENTATION"
+    VULNERABILITY_CVE = "VULNERABILITY_CVE"
+    NETWORK_PROTOCOL = "NETWORK_PROTOCOL"
+    CRYPTOGRAPHY_AUTH = "CRYPTOGRAPHY_AUTH"
+    MALWARE_THREAT = "MALWARE_THREAT"
+    INCIDENT_RESPONSE = "INCIDENT_RESPONSE"
+    MULTI_HOP_REASONING = "MULTI_HOP_REASONING"
+    AMBIGUOUS_QUESTIONS = "AMBIGUOUS_QUESTIONS"
+    ADVERSARIAL_MISLEADING = "ADVERSARIAL_MISLEADING"
+    TEMPORAL_TIME_SENSITIVE = "TEMPORAL_TIME_SENSITIVE"
 
-class GroundTruthCitation(BaseModel):
-    citation_id: str
-    source_title: str
-    url_or_doi: Optional[str] = None
-    publication_year: Optional[int] = None
-    is_authoritative: bool = True
+class DifficultyEnum(str, Enum):
+    EASY = "easy"
+    MEDIUM = "medium"
+    HARD = "hard"
+    EXPERT = "expert"
+
+class AnswerTypeEnum(str, Enum):
+    SHORT_ANSWER = "short_answer"
+    EXTRACTIVE = "extractive"
+    BOOLEAN = "boolean"
+    MULTI_CHOICE = "multi_choice"
+    STRUCTURED_LIST = "structured_list"
+    NUMERICAL = "numerical"
+
+class AmbiguityLevelEnum(str, Enum):
+    UNAMBIGUOUS = "unambiguous"
+    MILDLY_AMBIGUOUS = "mildly_ambiguous"
+    HIGHLY_AMBIGUOUS = "highly_ambiguous"
+
+class ReasoningDepthEnum(str, Enum):
+    SINGLE_HOP = "single_hop"
+    TWO_HOP = "two_hop"
+    MULTI_HOP_CHAIN = "multi_hop_chain"
+
+class AdversarialTypeEnum(str, Enum):
+    NONE = "none"
+    FALSE_PREMISE = "false_premise"
+    OBSOLETE_ASSUMPTION = "obsolete_assumption"
+    MISLEADING_CONTEXT = "misleading_context"
+    SYCOPHANCY_TRAP = "sycophancy_trap"
+    DISTRACTOR_INJECTION = "distractor_injection"
+
+class CitationTypeEnum(str, Enum):
+    CVE = "CVE"
+    NVD = "NVD"
+    RFC = "RFC"
+    NIST = "NIST"
+    MITRE_ATTACK = "MITRE_ATTACK"
+    VENDOR_DOC = "VENDOR_DOC"
+    ACADEMIC_PAPER = "ACADEMIC_PAPER"
+
+class SplitEnum(str, Enum):
+    DEV = "dev"
+    TEST_PUBLIC = "test_public"
+    TEST_PRIVATE = "test_private"
+
+class SourceReference(BaseModel):
+    title: str = Field(..., min_length=1)
+    url_or_doi: str = Field(..., min_length=1)
+    authoritative: bool = True
+    citation_type: CitationTypeEnum
+
+class TemporalValidity(BaseModel):
+    valid_from: Optional[str] = None
+    valid_until: Optional[str] = None
+    is_time_sensitive: bool = False
 
 class BenchmarkItem(BaseModel):
-    item_id: str
+    question_id: str = Field(..., pattern=r"^CYBER-[A-L]-[0-9]{4}$")
+    question: str = Field(..., min_length=10)
     category: CategoryEnum
-    question: str
-    ground_truth_answer: str
-    ground_truth_citations: List[GroundTruthCitation] = Field(default_factory=list)
-    is_ambiguous: bool = False
-    is_adversarial: bool = False
-    requires_multi_hop: bool = False
-    time_sensitivity_cutoff_year: Optional[int] = None
-    metadata: Dict[str, Any] = Field(default_factory=dict)
+    subcategory: str = Field(..., min_length=2)
+    difficulty: DifficultyEnum
+    answer_type: AnswerTypeEnum
+    ground_truth_answer: str = Field(..., min_length=1)
+    accepted_answers: List[str] = Field(..., min_length=1)
+    required_facts: List[str] = Field(..., min_length=1)
+    atomic_claims: List[str] = Field(..., min_length=1)
+    source_references: List[SourceReference] = Field(..., min_length=1)
+    source_dates: List[str] = Field(..., min_length=1)
+    temporal_validity: TemporalValidity
+    ambiguity_level: AmbiguityLevelEnum
+    reasoning_depth: ReasoningDepthEnum
+    adversarial_variant: bool = False
+    adversarial_type: AdversarialTypeEnum = AdversarialTypeEnum.NONE
+    expected_citations: List[str] = Field(default_factory=list)
+    gold_confidence: float = Field(1.0, ge=0.0, le=1.0)
+    annotation_notes: str = ""
+    split: SplitEnum = SplitEnum.DEV
 
 class ModelOutputRecord(BaseModel):
     record_id: str
-    item_id: str
+    question_id: str
     model_name: str
     prompt_template: str
     raw_response: str
