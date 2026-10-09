@@ -97,6 +97,7 @@ class BenchmarkItem(BaseModel):
     gold_confidence: float = Field(1.0, ge=0.0, le=1.0)
     annotation_notes: str = ""
     split: SplitEnum = SplitEnum.DEV
+    provenance_status: str = "candidate"
 
 class ModelOutputRecord(BaseModel):
     record_id: str

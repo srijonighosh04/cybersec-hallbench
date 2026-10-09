@@ -193,6 +193,11 @@
       "type": "string",
       "enum": ["dev", "test_public", "test_private"],
       "description": "Dataset evaluation split assignment."
+    },
+    "provenance_status": {
+      "type": "string",
+      "enum": ["candidate", "reviewed", "validated"],
+      "description": "Provenance review lifecycle status."
     }
   }
 }

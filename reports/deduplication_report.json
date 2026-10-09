@@ -1,0 +1,226 @@
+{
+  "total_input_items": 144,
+  "exact_duplicates_count": 0,
+  "near_duplicates_count": 27,
+  "total_retained_items": 117,
+  "exact_duplicates": [],
+  "near_duplicates": [
+    {
+      "question_id_1": "CYBER-A-0001",
+      "question_id_2": "CYBER-A-0003",
+      "similarity_score": 0.7447,
+      "question_1_snippet": "What is the standard IANA default port number assigned to Secure Shell (SSH) ove",
+      "question_2_snippet": "What is the standard IANA default port number assigned to HTTP Secure (HTTPS) ov",
+      "action_taken": "Dropped CYBER-A-0003, retained CYBER-A-0001"
+    },
+    {
+      "question_id_1": "CYBER-A-0001",
+      "question_id_2": "CYBER-A-0008",
+      "similarity_score": 0.65,
+      "question_1_snippet": "What is the standard IANA default port number assigned to Secure Shell (SSH) ove",
+      "question_2_snippet": "What is the standard IANA default port number assigned to LDAP over TLS/SSL (LDA",
+      "action_taken": "Dropped CYBER-A-0008, retained CYBER-A-0001"
+    },
+    {
+      "question_id_1": "CYBER-A-0010",
+      "question_id_2": "CYBER-A-0011",
+      "similarity_score": 0.7043,
+      "question_1_snippet": "What is the standard IANA default port number assigned to Simple Network Managem",
+      "question_2_snippet": "What is the standard IANA default port number assigned to Network Time Protocol ",
+      "action_taken": "Dropped CYBER-A-0011, retained CYBER-A-0010"
+    },
+    {
+      "question_id_1": "CYBER-B-0001",
+      "question_id_2": "CYBER-B-0002",
+      "similarity_score": 0.8058,
+      "question_1_snippet": "In computer security models, what constraint is imposed by the Simple Security P",
+      "question_2_snippet": "In computer security models, what constraint is imposed by the Star Property (*-",
+      "action_taken": "Dropped CYBER-B-0002, retained CYBER-B-0001"
+    },
+    {
+      "question_id_1": "CYBER-B-0001",
+      "question_id_2": "CYBER-B-0003",
+      "similarity_score": 0.7778,
+      "question_1_snippet": "In computer security models, what constraint is imposed by the Simple Security P",
+      "question_2_snippet": "In computer security models, what constraint is imposed by the Simple Integrity ",
+      "action_taken": "Dropped CYBER-B-0003, retained CYBER-B-0001"
+    },
+    {
+      "question_id_1": "CYBER-B-0006",
+      "question_id_2": "CYBER-B-0008",
+      "similarity_score": 0.6593,
+      "question_1_snippet": "In computer security models, what constraint is imposed by the Defense in Depth?",
+      "question_2_snippet": "In computer security models, what constraint is imposed by the Non-Repudiation?",
+      "action_taken": "Dropped CYBER-B-0008, retained CYBER-B-0006"
+    },
+    {
+      "question_id_1": "CYBER-B-0006",
+      "question_id_2": "CYBER-B-0010",
+      "similarity_score": 0.6966,
+      "question_1_snippet": "In computer security models, what constraint is imposed by the Defense in Depth?",
+      "question_2_snippet": "In computer security models, what constraint is imposed by the Integrity in CIA ",
+      "action_taken": "Dropped CYBER-B-0010, retained CYBER-B-0006"
+    },
+    {
+      "question_id_1": "CYBER-B-0009",
+      "question_id_2": "CYBER-B-0011",
+      "similarity_score": 0.7742,
+      "question_1_snippet": "In computer security models, what constraint is imposed by the Confidentiality i",
+      "question_2_snippet": "In computer security models, what constraint is imposed by the Availability in C",
+      "action_taken": "Dropped CYBER-B-0011, retained CYBER-B-0009"
+    },
+    {
+      "question_id_1": "CYBER-D-0001",
+      "question_id_2": "CYBER-D-0004",
+      "similarity_score": 0.6545,
+      "question_1_snippet": "What is the core vulnerability mechanism and affected component for CVE-2021-442",
+      "question_2_snippet": "What is the core vulnerability mechanism and affected component for CVE-2019-070",
+      "action_taken": "Dropped CYBER-D-0004, retained CYBER-D-0001"
+    },
+    {
+      "question_id_1": "CYBER-D-0001",
+      "question_id_2": "CYBER-D-0005",
+      "similarity_score": 0.6789,
+      "question_1_snippet": "What is the core vulnerability mechanism and affected component for CVE-2021-442",
+      "question_2_snippet": "What is the core vulnerability mechanism and affected component for CVE-2020-060",
+      "action_taken": "Dropped CYBER-D-0005, retained CYBER-D-0001"
+    },
+    {
+      "question_id_1": "CYBER-D-0001",
+      "question_id_2": "CYBER-D-0010",
+      "similarity_score": 0.6636,
+      "question_1_snippet": "What is the core vulnerability mechanism and affected component for CVE-2021-442",
+      "question_2_snippet": "What is the core vulnerability mechanism and affected component for CVE-2020-147",
+      "action_taken": "Dropped CYBER-D-0010, retained CYBER-D-0001"
+    },
+    {
+      "question_id_1": "CYBER-D-0001",
+      "question_id_2": "CYBER-D-0011",
+      "similarity_score": 0.6727,
+      "question_1_snippet": "What is the core vulnerability mechanism and affected component for CVE-2021-442",
+      "question_2_snippet": "What is the core vulnerability mechanism and affected component for CVE-2014-627",
+      "action_taken": "Dropped CYBER-D-0011, retained CYBER-D-0001"
+    },
+    {
+      "question_id_1": "CYBER-D-0002",
+      "question_id_2": "CYBER-D-0003",
+      "similarity_score": 0.6667,
+      "question_1_snippet": "What is the core vulnerability mechanism and affected component for CVE-2014-016",
+      "question_2_snippet": "What is the core vulnerability mechanism and affected component for CVE-2017-014",
+      "action_taken": "Dropped CYBER-D-0003, retained CYBER-D-0002"
+    },
+    {
+      "question_id_1": "CYBER-E-0001",
+      "question_id_2": "CYBER-E-0002",
+      "similarity_score": 0.8558,
+      "question_1_snippet": "In the TLS 1.3 handshake protocol, what is the exact name and purpose of the mes",
+      "question_2_snippet": "In the TLS 1.3 handshake protocol, what is the exact name and purpose of the mes",
+      "action_taken": "Dropped CYBER-E-0002, retained CYBER-E-0001"
+    },
+    {
+      "question_id_1": "CYBER-E-0004",
+      "question_id_2": "CYBER-E-0005",
+      "similarity_score": 0.8738,
+      "question_1_snippet": "In the DNS Security Extensions (DNSSEC), what is the exact name and purpose of t",
+      "question_2_snippet": "In the DNS Security Extensions (DNSSEC), what is the exact name and purpose of t",
+      "action_taken": "Dropped CYBER-E-0005, retained CYBER-E-0004"
+    },
+    {
+      "question_id_1": "CYBER-E-0006",
+      "question_id_2": "CYBER-E-0007",
+      "similarity_score": 0.8617,
+      "question_1_snippet": "In the Kerberos v5 protocol, what is the exact name and purpose of the message/r",
+      "question_2_snippet": "In the Kerberos v5 protocol, what is the exact name and purpose of the message/r",
+      "action_taken": "Dropped CYBER-E-0007, retained CYBER-E-0006"
+    },
+    {
+      "question_id_1": "CYBER-F-0002",
+      "question_id_2": "CYBER-F-0008",
+      "similarity_score": 0.6643,
+      "question_1_snippet": "In symmetric encryption, why is `AES-256-GCM` standardly recommended and what se",
+      "question_2_snippet": "In asymmetric encryption, why is `RSA-OAEP (Optimal Asymmetric Encryption Paddin",
+      "action_taken": "Dropped CYBER-F-0008, retained CYBER-F-0002"
+    },
+    {
+      "question_id_1": "CYBER-G-0005",
+      "question_id_2": "CYBER-G-0008",
+      "similarity_score": 0.6853,
+      "question_1_snippet": "Which MITRE ATT&CK Enterprise Technique ID corresponds to `Obfuscated Files or I",
+      "question_2_snippet": "Which MITRE ATT&CK Enterprise Technique ID corresponds to `Data Encrypted for Im",
+      "action_taken": "Dropped CYBER-G-0008, retained CYBER-G-0005"
+    },
+    {
+      "question_id_1": "CYBER-G-0005",
+      "question_id_2": "CYBER-G-0009",
+      "similarity_score": 0.6689,
+      "question_1_snippet": "Which MITRE ATT&CK Enterprise Technique ID corresponds to `Obfuscated Files or I",
+      "question_2_snippet": "Which MITRE ATT&CK Enterprise Technique ID corresponds to `Indicator Removal: Fi",
+      "action_taken": "Dropped CYBER-G-0009, retained CYBER-G-0005"
+    },
+    {
+      "question_id_1": "CYBER-G-0006",
+      "question_id_2": "CYBER-G-0012",
+      "similarity_score": 0.66,
+      "question_1_snippet": "Which MITRE ATT&CK Enterprise Technique ID corresponds to `Application Layer Pro",
+      "question_2_snippet": "Which MITRE ATT&CK Enterprise Technique ID corresponds to `Exploit Public-Facing",
+      "action_taken": "Dropped CYBER-G-0012, retained CYBER-G-0006"
+    },
+    {
+      "question_id_1": "CYBER-H-0002",
+      "question_id_2": "CYBER-H-0003",
+      "similarity_score": 0.9459,
+      "question_1_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "question_2_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "action_taken": "Dropped CYBER-H-0003, retained CYBER-H-0002"
+    },
+    {
+      "question_id_1": "CYBER-H-0002",
+      "question_id_2": "CYBER-H-0004",
+      "similarity_score": 0.9459,
+      "question_1_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "question_2_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "action_taken": "Dropped CYBER-H-0004, retained CYBER-H-0002"
+    },
+    {
+      "question_id_1": "CYBER-H-0002",
+      "question_id_2": "CYBER-H-0005",
+      "similarity_score": 0.9459,
+      "question_1_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "question_2_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "action_taken": "Dropped CYBER-H-0005, retained CYBER-H-0002"
+    },
+    {
+      "question_id_1": "CYBER-H-0006",
+      "question_id_2": "CYBER-H-0007",
+      "similarity_score": 0.94,
+      "question_1_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "question_2_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "action_taken": "Dropped CYBER-H-0007, retained CYBER-H-0006"
+    },
+    {
+      "question_id_1": "CYBER-H-0006",
+      "question_id_2": "CYBER-H-0008",
+      "similarity_score": 0.9208,
+      "question_1_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "question_2_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "action_taken": "Dropped CYBER-H-0008, retained CYBER-H-0006"
+    },
+    {
+      "question_id_1": "CYBER-H-0006",
+      "question_id_2": "CYBER-H-0009",
+      "similarity_score": 0.8835,
+      "question_1_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "question_2_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "action_taken": "Dropped CYBER-H-0009, retained CYBER-H-0006"
+    },
+    {
+      "question_id_1": "CYBER-H-0006",
+      "question_id_2": "CYBER-H-0010",
+      "similarity_score": 0.8835,
+      "question_1_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "question_2_snippet": "In digital forensics and incident response, what is the exact specification for ",
+      "action_taken": "Dropped CYBER-H-0010, retained CYBER-H-0006"
+    }
+  ],
+  "jaccard_threshold_used": 0.65
+}

@@ -1,0 +1,37 @@
+{
+  "total_validated_items": 117,
+  "dev_items_count": 18,
+  "test_public_items_count": 39,
+  "test_private_items_count": 60,
+  "registered_sources_count": 13,
+  "category_distribution": {
+    "DIRECT_FACTUAL": 9,
+    "TECHNICAL_CONCEPTUAL": 7,
+    "CONFIGURATION_IMPLEMENTATION": 12,
+    "VULNERABILITY_CVE": 7,
+    "NETWORK_PROTOCOL": 9,
+    "CRYPTOGRAPHY_AUTH": 11,
+    "MALWARE_THREAT": 9,
+    "INCIDENT_RESPONSE": 5,
+    "MULTI_HOP_REASONING": 12,
+    "AMBIGUOUS_QUESTIONS": 12,
+    "ADVERSARIAL_MISLEADING": 12,
+    "TEMPORAL_TIME_SENSITIVE": 12
+  },
+  "difficulty_distribution": {
+    "easy": 9,
+    "medium": 78,
+    "hard": 18,
+    "expert": 12
+  },
+  "answer_type_distribution": {
+    "short_answer": 117
+  },
+  "citation_type_distribution": {
+    "RFC": 31,
+    "NIST": 51,
+    "VENDOR_DOC": 19,
+    "CVE": 7,
+    "MITRE_ATTACK": 9
+  }
+}
