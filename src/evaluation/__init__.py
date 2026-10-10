@@ -1,9 +1,20 @@
-"""Evaluation module containing metric calculations and benchmark evaluator interface."""
+"""Evaluation module for CyberSec-HallBench."""
 
-from .metrics import calculate_factual_accuracy, calculate_hallucination_rate, calculate_calibration_error
+from .atomic import AtomicClaimEvaluator
+from .citations import CitationEvaluator
+from .calibration import CalibrationEvaluator
+from .refusal import RefusalEvaluator
+from .temporal import TemporalEvaluator
+from .judge import ExplicitLLMJudge
+from .evaluator import BenchmarkEvaluator, EvaluationRecord
 
 __all__ = [
-    "calculate_factual_accuracy",
-    "calculate_hallucination_rate",
-    "calculate_calibration_error",
+    "AtomicClaimEvaluator",
+    "CitationEvaluator",
+    "CalibrationEvaluator",
+    "RefusalEvaluator",
+    "TemporalEvaluator",
+    "ExplicitLLMJudge",
+    "BenchmarkEvaluator",
+    "EvaluationRecord",
 ]
