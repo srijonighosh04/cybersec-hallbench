@@ -1,8 +1,10 @@
 {
-  "total_validated_items": 117,
-  "dev_items_count": 18,
-  "test_public_items_count": 39,
-  "test_private_items_count": 60,
+  "total_candidate_items": 144,
+  "total_validated_items": 105,
+  "total_review_queue_items": 12,
+  "dev_items_count": 16,
+  "test_public_items_count": 35,
+  "test_private_items_count": 54,
   "registered_sources_count": 13,
   "category_distribution": {
     "DIRECT_FACTUAL": 9,
@@ -15,21 +17,20 @@
     "INCIDENT_RESPONSE": 5,
     "MULTI_HOP_REASONING": 12,
     "AMBIGUOUS_QUESTIONS": 12,
-    "ADVERSARIAL_MISLEADING": 12,
     "TEMPORAL_TIME_SENSITIVE": 12
   },
   "difficulty_distribution": {
     "easy": 9,
-    "medium": 78,
+    "medium": 66,
     "hard": 18,
     "expert": 12
   },
   "answer_type_distribution": {
-    "short_answer": 117
+    "short_answer": 105
   },
   "citation_type_distribution": {
-    "RFC": 31,
-    "NIST": 51,
+    "RFC": 32,
+    "NIST": 38,
     "VENDOR_DOC": 19,
     "CVE": 7,
     "MITRE_ATTACK": 9

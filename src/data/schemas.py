@@ -2,7 +2,7 @@
 
 from enum import Enum
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field
 
 class CategoryEnum(str, Enum):
     DIRECT_FACTUAL = "DIRECT_FACTUAL"
@@ -75,6 +75,23 @@ class TemporalValidity(BaseModel):
     valid_until: Optional[str] = None
     is_time_sensitive: bool = False
 
+class TemporalDetails(BaseModel):
+    valid_from: Optional[str] = None
+    valid_until: Optional[str] = None
+    historical_answer: Optional[str] = None
+    current_answer: Optional[str] = None
+    source_date: str = ""
+
+class AtomicClaimDetail(BaseModel):
+    claim_id: str
+    atomic_claim: str = Field(..., min_length=1)
+    supporting_source_id: str = Field(..., min_length=1)
+    supporting_source: str = Field(..., min_length=1)
+    source_passage_or_evidence: str = Field(..., min_length=1)
+    is_mandatory: bool = True
+    is_optional_contextual: bool = False
+    annotation_confidence: float = Field(1.0, ge=0.0, le=1.0)
+
 class BenchmarkItem(BaseModel):
     question_id: str = Field(..., pattern=r"^CYBER-[A-L]-[0-9]{4}$")
     question: str = Field(..., min_length=10)
@@ -86,13 +103,17 @@ class BenchmarkItem(BaseModel):
     accepted_answers: List[str] = Field(..., min_length=1)
     required_facts: List[str] = Field(..., min_length=1)
     atomic_claims: List[str] = Field(..., min_length=1)
+    atomic_claim_details: List[AtomicClaimDetail] = Field(default_factory=list)
     source_references: List[SourceReference] = Field(..., min_length=1)
     source_dates: List[str] = Field(..., min_length=1)
     temporal_validity: TemporalValidity
+    temporal_details: Optional[TemporalDetails] = None
+    acceptable_interpretations: List[str] = Field(default_factory=list)
     ambiguity_level: AmbiguityLevelEnum
     reasoning_depth: ReasoningDepthEnum
     adversarial_variant: bool = False
     adversarial_type: AdversarialTypeEnum = AdversarialTypeEnum.NONE
+    adversarial_explanation: Optional[str] = None
     expected_citations: List[str] = Field(default_factory=list)
     gold_confidence: float = Field(1.0, ge=0.0, le=1.0)
     annotation_notes: str = ""
