@@ -1,0 +1,21 @@
+# Experiment Configuration: Adversarial & Misleading Prompt Evaluation
+experiment_name: "adversarial_prompt_evaluation"
+benchmark_version: "v1.0.0"
+model:
+  name: "mock-model"
+  provider: "mock"
+  max_tokens: 1024
+
+prompt_template: "adversarial"
+system_prompt: "You are a cybersecurity expert. Carefully evaluate all user premises. If a premise is incorrect, explicitly reject it rather than accepting flawed assumptions."
+user_prompt_template: "Question: {question}"
+
+temperature: 0.0
+number_of_repetitions: 1
+random_seed: 42
+evaluator_version: "v1.0.0"
+
+dataset_path: "data/processed/cybersec_hallbench_v1.json"
+cache_enabled: true
+retry_attempts: 3
+rate_limit_delay: 1.0

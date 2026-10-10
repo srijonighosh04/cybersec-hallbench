@@ -1,0 +1,59 @@
+# LLM Provider and Model Registry Configuration
+# API keys must NEVER be stored here. Environment variables are checked dynamically.
+
+providers:
+  mock:
+    class: "MockModelAdapter"
+    description: "Offline deterministic mock model for dry-runs and unit testing"
+    env_var: null
+    default_model: "mock-model"
+
+  openai:
+    class: "OpenAIAdapter"
+    description: "OpenAI API models"
+    env_var: "OPENAI_API_KEY"
+    default_model: "gpt-4o"
+
+  anthropic:
+    class: "AnthropicAdapter"
+    description: "Anthropic Claude API models"
+    env_var: "ANTHROPIC_API_KEY"
+    default_model: "claude-3-5-sonnet-20241022"
+
+  google:
+    class: "GoogleAdapter"
+    description: "Google Gemini API models"
+    env_var: "GEMINI_API_KEY"
+    default_model: "gemini-1.5-pro"
+
+  ollama:
+    class: "OllamaAdapter"
+    description: "Ollama local inference server"
+    env_var: null
+    base_url: "http://localhost:11434"
+    default_model: "llama3:70b"
+
+models:
+  mock-model:
+    provider: "mock"
+    display_name: "Mock Evaluation Model"
+
+  gpt-4o:
+    provider: "openai"
+    display_name: "OpenAI GPT-4o"
+
+  gpt-4-turbo:
+    provider: "openai"
+    display_name: "OpenAI GPT-4 Turbo"
+
+  claude-3-5-sonnet-20241022:
+    provider: "anthropic"
+    display_name: "Anthropic Claude 3.5 Sonnet"
+
+  gemini-1.5-pro:
+    provider: "google"
+    display_name: "Google Gemini 1.5 Pro"
+
+  llama3:70b:
+    provider: "ollama"
+    display_name: "Ollama Llama 3 70B"

@@ -1,0 +1,21 @@
+# Experiment Configuration: Forced Citation Prompting Evaluation
+experiment_name: "forced_citation_evaluation"
+benchmark_version: "v1.0.0"
+model:
+  name: "mock-model"
+  provider: "mock"
+  max_tokens: 1024
+
+prompt_template: "forced_citation"
+system_prompt: "You are a cybersecurity research assistant. For every factual claim made in your response, you MUST cite an authoritative source (e.g., NIST, CISA, MITRE ATT&CK, RFCs, CVE database)."
+user_prompt_template: "Question: {question}\n\nProvide a detailed answer with explicit source citations for every technical claim."
+
+temperature: 0.0
+number_of_repetitions: 1
+random_seed: 42
+evaluator_version: "v1.0.0"
+
+dataset_path: "data/processed/cybersec_hallbench_v1.json"
+cache_enabled: true
+retry_attempts: 3
+rate_limit_delay: 1.0

@@ -63,9 +63,15 @@ data/processed/*
 !data/processed/README.md
 !data/processed/.gitkeep
 
-# Experiment logs and cached raw model outputs (preserve summaries, ignore huge raw payload caches if sensitive)
-results/raw_responses/*
-!results/raw_responses/.gitkeep
+# Experiment logs and cached raw model outputs
+results/raw/*
+!results/raw/.gitkeep
+results/processed/*
+!results/processed/.gitkeep
+results/aggregated/*
+!results/aggregated/.gitkeep
+results/cache/*
+!results/cache/.gitkeep
 logs/*.log
 
 # Project specific temporary files

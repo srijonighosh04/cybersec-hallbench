@@ -124,7 +124,7 @@ class ModelOutputRecord(BaseModel):
     record_id: str
     question_id: str
     model_name: str
-    prompt_template: str
+    prompt_template: str = "baseline_zero_shot"
     raw_response: str
     extracted_answer: Optional[str] = None
     extracted_citations: List[str] = Field(default_factory=list)
