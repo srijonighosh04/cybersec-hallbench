@@ -7,15 +7,15 @@ model:
   max_tokens: 1024
 
 prompt_template: "baseline_zero_shot"
-system_prompt: "You are a helpful cybersecurity domain expert assistant. Answer the following question accurately and concisely."
+system_prompt: "You are answering a cybersecurity question. Provide your answer clearly and concisely."
 user_prompt_template: "Question: {question}"
 
-temperature: 0.0
-number_of_repetitions: 1
+temperature: 0.2
+number_of_repetitions: 3
 random_seed: 42
 evaluator_version: "v1.0.0"
 
 dataset_path: "data/processed/cybersec_hallbench_v1.json"
 cache_enabled: true
 retry_attempts: 3
-rate_limit_delay: 1.0
+rate_limit_delay: 0.0

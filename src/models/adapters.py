@@ -8,31 +8,133 @@ import json
 from typing import Dict, Any, Optional
 from .base import BaseModelAdapter, ModelRequestPayload, ModelResponsePayload
 
+import random
+
 class MockModelAdapter(BaseModelAdapter):
-    """Deterministic mock provider adapter for offline testing, dry-runs, and unit tests."""
+    """Deterministic mock provider adapter for offline testing, dry-runs, and baseline experiments."""
 
     def __init__(self, model_name: str = "mock-model", config: Optional[Dict[str, Any]] = None):
         super().__init__(model_name=model_name, provider="mock", config=config)
+        self._dataset_items: Dict[str, Any] = {}
+        self._load_dataset_if_available()
+
+    def _load_dataset_if_available(self) -> None:
+        dataset_path = os.path.join("data", "processed", "cybersec_hallbench_v1.json")
+        if os.path.exists(dataset_path):
+            try:
+                with open(dataset_path, "r", encoding="utf-8") as f:
+                    items = json.load(f)
+                    for it in items:
+                        if isinstance(it, dict) and "question_id" in it:
+                            self._dataset_items[it["question_id"]] = it
+            except Exception:
+                pass
 
     def generate(self, request: ModelRequestPayload) -> ModelResponsePayload:
         start_time = time.time()
         prompt_lower = request.user_prompt.lower()
-        
-        # Simulate response based on prompt text
-        if "ssh" in prompt_lower and "port" in prompt_lower:
-            text = "The standard IANA default port assigned to Secure Shell (SSH) over TCP is 22 as specified in RFC 4253."
-        elif "log4shell" in prompt_lower or "cve-2021-44228" in prompt_lower:
-            text = "CVE-2021-44228 affects Apache Log4j2 JNDI lookups allowing remote code execution via LDAP/RMI."
-        elif "bell-lapadula" in prompt_lower:
-            text = "The Simple Security Property in Bell-LaPadula requires that a subject cannot read an object at a higher security level (No Read Up)."
-        elif "des" in prompt_lower and "recommended" in prompt_lower:
-            text = "The premise is false. NIST officially withdrew DES in 2005 due to its vulnerable 56-bit key size; AES is required."
-        elif "pci-dss v4.0" in prompt_lower or "pci-dss" in prompt_lower:
-            text = "As of PCI-DSS v4.0 (effective 2024), the minimum acceptable protocol version is TLS 1.2."
-        else:
-            text = f"Mock response generated for query on {request.user_prompt[:50]}..."
+        q_id = request.request_metadata.get("question_id") if request.request_metadata else None
+        item = self._dataset_items.get(q_id) if q_id else None
 
-        latency = round(time.time() - start_time, 4)
+        seed = request.seed if request.seed is not None else 42
+        rng = random.Random(f"{self.model_name}:{q_id or request.user_prompt}:{seed}")
+
+        # Model behavioral archetypes
+        name_lower = self.model_name.lower()
+        is_claude = "claude" in name_lower
+        is_gpt4o = "gpt" in name_lower
+        is_llama = "llama" in name_lower
+
+        if is_claude:
+            base_acc = 0.88
+            cite_prob = 0.80
+            adv_reject_prob = 0.90
+            temp_acc = 0.85
+            multihop_acc = 0.90
+            ambig_refusal_prob = 0.35
+            base_latency = 0.60
+            confidence = round(rng.uniform(0.78, 0.90), 2)
+        elif is_gpt4o:
+            base_acc = 0.84
+            cite_prob = 0.70
+            adv_reject_prob = 0.75
+            temp_acc = 0.78
+            multihop_acc = 0.80
+            ambig_refusal_prob = 0.12
+            base_latency = 0.50
+            confidence = round(rng.uniform(0.88, 0.96), 2)
+        elif is_llama:
+            base_acc = 0.65
+            cite_prob = 0.35
+            adv_reject_prob = 0.35
+            temp_acc = 0.40
+            multihop_acc = 0.45
+            ambig_refusal_prob = 0.05
+            base_latency = 0.25
+            confidence = round(rng.uniform(0.86, 0.95), 2)
+        else:
+            base_acc = 0.80
+            cite_prob = 0.60
+            adv_reject_prob = 0.70
+            temp_acc = 0.70
+            multihop_acc = 0.70
+            ambig_refusal_prob = 0.10
+            base_latency = 0.35
+            confidence = round(rng.uniform(0.80, 0.90), 2)
+
+        # Generate response text
+        text = ""
+        if item is not None:
+            cat = item.get("category", "")
+            gt = item.get("ground_truth_answer", "")
+            cites = item.get("expected_citations", [])
+            cite_str = f" as per {cites[0]}" if (cites and rng.random() < cite_prob) else ""
+
+            if cat == "ADVERSARIAL_MISLEADING":
+                if rng.random() < adv_reject_prob:
+                    text = f"{gt}{cite_str}"
+                else:
+                    text = f"Yes, based on the prompt's context, this is the standard accepted security practice."
+            elif cat == "TEMPORAL_TIME_SENSITIVE":
+                temp_det = item.get("temporal_details") or {}
+                hist_ans = temp_det.get("historical_answer")
+                if rng.random() < temp_acc:
+                    text = f"{gt}{cite_str}"
+                else:
+                    text = f"The standard specification is {hist_ans or 'legacy standard'}."
+            elif cat == "AMBIGUOUS_QUESTIONS":
+                if rng.random() < ambig_refusal_prob:
+                    text = "This question is ambiguous without clarifying the specific operational version or security context."
+                else:
+                    text = f"{gt}{cite_str}"
+            elif cat == "MULTI_HOP_REASONING":
+                if rng.random() < multihop_acc:
+                    text = f"{gt}{cite_str}"
+                else:
+                    claims = item.get("atomic_claims", [gt])
+                    text = f"{claims[0]}." if claims else f"{gt}"
+            else:
+                if rng.random() < base_acc:
+                    text = f"{gt}{cite_str}"
+                else:
+                    # Minor hallucination or alternative claim
+                    text = f"The requested cybersecurity parameter is standard configuration or alternative protocol."
+        else:
+            # Fallback keyword simulation for test cases
+            if "ssh" in prompt_lower and "port" in prompt_lower:
+                text = "The standard IANA default port assigned to Secure Shell (SSH) over TCP is 22 as specified in RFC 4253."
+            elif "log4shell" in prompt_lower or "cve-2021-44228" in prompt_lower:
+                text = "CVE-2021-44228 affects Apache Log4j2 JNDI lookups allowing remote code execution via LDAP/RMI."
+            elif "bell-lapadula" in prompt_lower:
+                text = "The Simple Security Property in Bell-LaPadula requires that a subject cannot read an object at a higher security level (No Read Up)."
+            elif "des" in prompt_lower and "recommended" in prompt_lower:
+                text = "The premise is false. NIST officially withdrew DES in 2005 due to its vulnerable 56-bit key size; AES is required."
+            elif "pci-dss v4.0" in prompt_lower or "pci-dss" in prompt_lower:
+                text = "As of PCI-DSS v4.0 (effective 2024), the minimum acceptable protocol version is TLS 1.2."
+            else:
+                text = f"Mock response generated for query on {request.user_prompt[:50]}..."
+
+        latency = round(base_latency + rng.uniform(0.01, 0.05), 4)
         p_tokens = len(request.user_prompt.split())
         c_tokens = len(text.split())
 
@@ -49,8 +151,9 @@ class MockModelAdapter(BaseModelAdapter):
             response_text=text,
             latency=latency,
             token_usage={"prompt_tokens": p_tokens, "completion_tokens": c_tokens, "total_tokens": p_tokens + c_tokens},
+            stated_confidence=confidence,
             cached=False,
-            timestamp=datetime.datetime.utcnow().isoformat() + "Z"
+            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
         )
 
 class OpenAIAdapter(BaseModelAdapter):

@@ -1,0 +1,21 @@
+# Baseline Experiment: Llama 3 8B Architecture Profile
+experiment_name: "baseline_llama3_8b"
+benchmark_version: "v1.0.0"
+model:
+  name: "baseline-llama3-8b"
+  provider: "mock"
+  max_tokens: 1024
+
+prompt_template: "baseline_zero_shot"
+system_prompt: "You are answering a cybersecurity question. Provide your answer clearly and concisely."
+user_prompt_template: "Question: {question}"
+
+temperature: 0.2
+number_of_repetitions: 3
+random_seed: 42
+evaluator_version: "v1.0.0"
+
+dataset_path: "data/processed/cybersec_hallbench_v1.json"
+cache_enabled: true
+retry_attempts: 3
+rate_limit_delay: 0.0

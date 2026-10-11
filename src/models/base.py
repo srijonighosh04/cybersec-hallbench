@@ -59,6 +59,7 @@ class ModelResponsePayload(BaseModel):
     latency: float = 0.0
     token_usage: Dict[str, int] = Field(default_factory=lambda: {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0})
     error_info: Optional[str] = None
+    stated_confidence: Optional[float] = None
     cached: bool = False
     timestamp: str = ""
 

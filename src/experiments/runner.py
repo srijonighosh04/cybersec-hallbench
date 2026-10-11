@@ -201,6 +201,7 @@ class ExperimentRunner:
                         "latency": resp_payload.latency,
                         "token_usage": resp_payload.token_usage,
                         "error_info": resp_payload.error_info,
+                        "stated_confidence": resp_payload.stated_confidence,
                         "cached": resp_payload.cached,
                         "timestamp": resp_payload.timestamp,
                         "request_metadata": payload.request_metadata
@@ -242,6 +243,7 @@ class ExperimentRunner:
                         latency_seconds=data.get("latency", 0.0),
                         prompt_tokens=data.get("token_usage", {}).get("prompt_tokens") if data.get("token_usage") else None,
                         completion_tokens=data.get("token_usage", {}).get("completion_tokens") if data.get("token_usage") else None,
+                        stated_confidence=data.get("stated_confidence"),
                     )
                     output_records.append(rec)
 

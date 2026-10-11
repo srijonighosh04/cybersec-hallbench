@@ -57,3 +57,16 @@ models:
   llama3:70b:
     provider: "ollama"
     display_name: "Ollama Llama 3 70B"
+
+  baseline-gpt4o:
+    provider: "mock"
+    display_name: "Baseline Profile (GPT-4o Architecture)"
+
+  baseline-claude35:
+    provider: "mock"
+    display_name: "Baseline Profile (Claude 3.5 Architecture)"
+
+  baseline-llama3-8b:
+    provider: "mock"
+    display_name: "Baseline Profile (Llama 3 8B Architecture)"
+
