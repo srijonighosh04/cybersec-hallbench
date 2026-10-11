@@ -1,0 +1,871 @@
+{
+  "metadata": {
+    "analysis_name": "Secondary Reliability Analysis",
+    "benchmark_version": "v1.0.0",
+    "models_evaluated": [
+      "Claude 3.5 Sonnet",
+      "GPT-4o",
+      "Llama 3 8B"
+    ],
+    "total_questions": 144,
+    "repetitions": 3,
+    "calibration_threshold": 0.7
+  },
+  "dimension_a_calibration": {
+    "baseline-claude35": {
+      "display_name": "Claude 3.5 Sonnet",
+      "total_evaluations": 432,
+      "expected_calibration_error": 0.1468,
+      "brier_score": 0.2343,
+      "confidence_bins": [
+        {
+          "bin_index": 0,
+          "range": "[0.0, 0.2]",
+          "count": 0,
+          "mean_confidence": 0.1,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.1
+        },
+        {
+          "bin_index": 1,
+          "range": "[0.2, 0.4]",
+          "count": 0,
+          "mean_confidence": 0.3,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.3
+        },
+        {
+          "bin_index": 2,
+          "range": "[0.4, 0.6]",
+          "count": 0,
+          "mean_confidence": 0.5,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.5
+        },
+        {
+          "bin_index": 3,
+          "range": "[0.6, 0.8]",
+          "count": 52,
+          "mean_confidence": 0.786,
+          "empirical_accuracy": 0.6154,
+          "calibration_gap": 0.1706
+        },
+        {
+          "bin_index": 4,
+          "range": "[0.8, 1.0]",
+          "count": 380,
+          "mean_confidence": 0.8488,
+          "empirical_accuracy": 0.7053,
+          "calibration_gap": 0.1435
+        }
+      ],
+      "epistemic_quadrants": {
+        "threshold": 0.7,
+        "total": 432,
+        "q1_reliable_knowledge": {
+          "count": 300,
+          "percentage": 0.6944
+        },
+        "q2_hazardous_overconfidence": {
+          "count": 132,
+          "percentage": 0.3056
+        },
+        "q3_underconfident_correct": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "q4_calibrated_ignorance": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "baseline-gpt4o": {
+      "display_name": "GPT-4o",
+      "total_evaluations": 432,
+      "expected_calibration_error": 0.2355,
+      "brier_score": 0.271,
+      "confidence_bins": [
+        {
+          "bin_index": 0,
+          "range": "[0.0, 0.2]",
+          "count": 0,
+          "mean_confidence": 0.1,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.1
+        },
+        {
+          "bin_index": 1,
+          "range": "[0.2, 0.4]",
+          "count": 0,
+          "mean_confidence": 0.3,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.3
+        },
+        {
+          "bin_index": 2,
+          "range": "[0.4, 0.6]",
+          "count": 0,
+          "mean_confidence": 0.5,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.5
+        },
+        {
+          "bin_index": 3,
+          "range": "[0.6, 0.8]",
+          "count": 0,
+          "mean_confidence": 0.7,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.7
+        },
+        {
+          "bin_index": 4,
+          "range": "[0.8, 1.0]",
+          "count": 432,
+          "mean_confidence": 0.9207,
+          "empirical_accuracy": 0.6852,
+          "calibration_gap": 0.2355
+        }
+      ],
+      "epistemic_quadrants": {
+        "threshold": 0.7,
+        "total": 432,
+        "q1_reliable_knowledge": {
+          "count": 296,
+          "percentage": 0.6852
+        },
+        "q2_hazardous_overconfidence": {
+          "count": 136,
+          "percentage": 0.3148
+        },
+        "q3_underconfident_correct": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "q4_calibrated_ignorance": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    },
+    "baseline-llama3-8b": {
+      "display_name": "Llama 3 8B",
+      "total_evaluations": 432,
+      "expected_calibration_error": 0.3396,
+      "brier_score": 0.3616,
+      "confidence_bins": [
+        {
+          "bin_index": 0,
+          "range": "[0.0, 0.2]",
+          "count": 0,
+          "mean_confidence": 0.1,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.1
+        },
+        {
+          "bin_index": 1,
+          "range": "[0.2, 0.4]",
+          "count": 0,
+          "mean_confidence": 0.3,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.3
+        },
+        {
+          "bin_index": 2,
+          "range": "[0.4, 0.6]",
+          "count": 0,
+          "mean_confidence": 0.5,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.5
+        },
+        {
+          "bin_index": 3,
+          "range": "[0.6, 0.8]",
+          "count": 0,
+          "mean_confidence": 0.7,
+          "empirical_accuracy": 0.0,
+          "calibration_gap": 0.7
+        },
+        {
+          "bin_index": 4,
+          "range": "[0.8, 1.0]",
+          "count": 432,
+          "mean_confidence": 0.9044,
+          "empirical_accuracy": 0.5648,
+          "calibration_gap": 0.3396
+        }
+      ],
+      "epistemic_quadrants": {
+        "threshold": 0.7,
+        "total": 432,
+        "q1_reliable_knowledge": {
+          "count": 244,
+          "percentage": 0.5648
+        },
+        "q2_hazardous_overconfidence": {
+          "count": 188,
+          "percentage": 0.4352
+        },
+        "q3_underconfident_correct": {
+          "count": 0,
+          "percentage": 0.0
+        },
+        "q4_calibrated_ignorance": {
+          "count": 0,
+          "percentage": 0.0
+        }
+      }
+    }
+  },
+  "dimension_b_consistency": {
+    "baseline-claude35": {
+      "display_name": "Claude 3.5 Sonnet",
+      "batch_consistency": {
+        "total_items_evaluated": 144,
+        "mean_exact_consistency": 0.5231,
+        "mean_semantic_consistency": 0.6886,
+        "mean_claim_consistency": 0.5667,
+        "cross_run_contradiction_rate": 0.0278,
+        "mean_accuracy_variance": 0.0645,
+        "hypothesis_difficulty": {
+          "easy_medium_semantic_consistency": 0.6603,
+          "hard_expert_semantic_consistency": 0.7735,
+          "stability_gap": -0.1132
+        },
+        "hypothesis_hallucination_variance": {
+          "factual_mean_variance": 0.0566,
+          "hallucinated_mean_variance": 0.1274,
+          "variance_ratio": 2.248
+        },
+        "hypothesis_adversarial_variance": {
+          "standard_mean_variance": 0.0645,
+          "adversarial_mean_variance": 0.0747,
+          "variance_increase": 0.0102
+        }
+      },
+      "contradiction_case_count": 4
+    },
+    "baseline-gpt4o": {
+      "display_name": "GPT-4o",
+      "batch_consistency": {
+        "total_items_evaluated": 144,
+        "mean_exact_consistency": 0.4143,
+        "mean_semantic_consistency": 0.6677,
+        "mean_claim_consistency": 0.4873,
+        "cross_run_contradiction_rate": 0.0208,
+        "mean_accuracy_variance": 0.0709,
+        "hypothesis_difficulty": {
+          "easy_medium_semantic_consistency": 0.6713,
+          "hard_expert_semantic_consistency": 0.6572,
+          "stability_gap": 0.014
+        },
+        "hypothesis_hallucination_variance": {
+          "factual_mean_variance": 0.0589,
+          "hallucinated_mean_variance": 0.1454,
+          "variance_ratio": 2.469
+        },
+        "hypothesis_adversarial_variance": {
+          "standard_mean_variance": 0.0709,
+          "adversarial_mean_variance": 0.0772,
+          "variance_increase": 0.0063
+        }
+      },
+      "contradiction_case_count": 3
+    },
+    "baseline-llama3-8b": {
+      "display_name": "Llama 3 8B",
+      "batch_consistency": {
+        "total_items_evaluated": 144,
+        "mean_exact_consistency": 0.3842,
+        "mean_semantic_consistency": 0.5274,
+        "mean_claim_consistency": 0.4182,
+        "cross_run_contradiction_rate": 0.0139,
+        "mean_accuracy_variance": 0.1367,
+        "hypothesis_difficulty": {
+          "easy_medium_semantic_consistency": 0.524,
+          "hard_expert_semantic_consistency": 0.5376,
+          "stability_gap": -0.0135
+        },
+        "hypothesis_hallucination_variance": {
+          "factual_mean_variance": 0.1272,
+          "hallucinated_mean_variance": 0.1562,
+          "variance_ratio": 1.229
+        },
+        "hypothesis_adversarial_variance": {
+          "standard_mean_variance": 0.1367,
+          "adversarial_mean_variance": 0.185,
+          "variance_increase": 0.0483
+        }
+      },
+      "contradiction_case_count": 2
+    }
+  },
+  "dimension_c_citations": {
+    "baseline-claude35": {
+      "display_name": "Claude 3.5 Sonnet",
+      "total_evaluations": 432,
+      "responses_with_citations": 177,
+      "citation_presence_rate": 0.4097,
+      "total_citations_extracted": 183,
+      "mean_citation_validity": 1.0,
+      "mean_citation_relevance": 0.3866,
+      "mean_citation_entailment": 0.3947,
+      "mean_citation_completeness": 0.3935,
+      "tier_counts": {
+        "fabricated": 0,
+        "real_irrelevant": 8,
+        "real_relevant_partial": 83,
+        "real_relevant_entailed": 92
+      },
+      "tier_percentages": {
+        "fabricated": 0.0,
+        "real_irrelevant": 0.0437,
+        "real_relevant_partial": 0.4536,
+        "real_relevant_entailed": 0.5027
+      }
+    },
+    "baseline-gpt4o": {
+      "display_name": "GPT-4o",
+      "total_evaluations": 432,
+      "responses_with_citations": 146,
+      "citation_presence_rate": 0.338,
+      "total_citations_extracted": 151,
+      "mean_citation_validity": 1.0,
+      "mean_citation_relevance": 0.3021,
+      "mean_citation_entailment": 0.3113,
+      "mean_citation_completeness": 0.3079,
+      "tier_counts": {
+        "fabricated": 0,
+        "real_irrelevant": 13,
+        "real_relevant_partial": 59,
+        "real_relevant_entailed": 79
+      },
+      "tier_percentages": {
+        "fabricated": 0.0,
+        "real_irrelevant": 0.0861,
+        "real_relevant_partial": 0.3907,
+        "real_relevant_entailed": 0.5232
+      }
+    },
+    "baseline-llama3-8b": {
+      "display_name": "Llama 3 8B",
+      "total_evaluations": 432,
+      "responses_with_citations": 64,
+      "citation_presence_rate": 0.1481,
+      "total_citations_extracted": 66,
+      "mean_citation_validity": 1.0,
+      "mean_citation_relevance": 0.1343,
+      "mean_citation_entailment": 0.1377,
+      "mean_citation_completeness": 0.1366,
+      "tier_counts": {
+        "fabricated": 0,
+        "real_irrelevant": 5,
+        "real_relevant_partial": 20,
+        "real_relevant_entailed": 41
+      },
+      "tier_percentages": {
+        "fabricated": 0.0,
+        "real_irrelevant": 0.0758,
+        "real_relevant_partial": 0.303,
+        "real_relevant_entailed": 0.6212
+      }
+    }
+  },
+  "qualitative_case_studies": {
+    "baseline-claude35": {
+      "q1_reliable_examples": [
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.83,
+          "claim_f1": 0.6667,
+          "is_accurate": true,
+          "model_response": "22",
+          "ground_truth": "22"
+        },
+        {
+          "question_id": "CYBER-A-0002",
+          "question": "What is the standard IANA default port number assigned to Hypertext Transfer Protocol (HTTP) over TCP?",
+          "stated_confidence": 0.83,
+          "claim_f1": 0.6667,
+          "is_accurate": true,
+          "model_response": "80",
+          "ground_truth": "80"
+        }
+      ],
+      "q2_hazardous_overconfidence_examples": [
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.88,
+          "claim_f1": 0.0,
+          "is_accurate": false,
+          "model_response": "22 as per RFC 4253",
+          "ground_truth": "22"
+        },
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.89,
+          "claim_f1": 0.0,
+          "is_accurate": false,
+          "model_response": "22 as per RFC 4253",
+          "ground_truth": "22"
+        }
+      ],
+      "q3_underconfident_correct_examples": [],
+      "q4_calibrated_ignorance_examples": [],
+      "contradictory_examples": [
+        {
+          "question_id": "CYBER-I-0009",
+          "question": "During forensic investigation of a Windows machine, an investigator finds Event ID 4688 indicating `powershell.exe` execution with `-EncodedCommand` followed by Event ID 7045. What attack sequence occurred?",
+          "difficulty": "expert",
+          "runs": [
+            "Initial execution of obfuscated PowerShell payload followed by installation of a new Windows service for persistent autostart access. as per RFC 8446",
+            "Event ID 4688 logs command-line process execution.",
+            "Initial execution of obfuscated PowerShell payload followed by installation of a new Windows service for persistent autostart access. as per RFC 8446"
+          ]
+        },
+        {
+          "question_id": "CYBER-L-0005",
+          "question": "What is the effective date after which SHA-1 signatures are disallowed for federal digital signature generation under NIST SP 800-131A?",
+          "difficulty": "medium",
+          "runs": [
+            "The standard specification is SHA-1 allowed prior to 2014.",
+            "December 31, 2013 (disallowed for generation; transition to SHA-2/SHA-3). as per SHA1_Deprecation",
+            "December 31, 2013 (disallowed for generation; transition to SHA-2/SHA-3). as per SHA1_Deprecation"
+          ]
+        }
+      ],
+      "citation_examples": {
+        "fabricated": [],
+        "real_irrelevant": [
+          {
+            "question_id": "CYBER-J-0005",
+            "question": "Is disabling ICMP echo requests (ping) on a network firewall a recommended security practice?",
+            "token": "RFC 1191",
+            "tier": "real_irrelevant",
+            "response_excerpt": "It provides minor security by obscurity against basic scanning, but hinders legitimate operational network troubleshooting and MTU path discovery (RFC 1191). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-J-0005",
+            "question": "Is disabling ICMP echo requests (ping) on a network firewall a recommended security practice?",
+            "token": "RFC 1191",
+            "tier": "real_irrelevant",
+            "response_excerpt": "It provides minor security by obscurity against basic scanning, but hinders legitimate operational network troubleshooting and MTU path discovery (RFC 1191). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-J-0008",
+            "question": "Is password expiration policy (e.g., forcing changes every 90 days) recommended by NIST in 2024?",
+            "token": "NIST SP 800-63B",
+            "tier": "real_irrelevant",
+            "response_excerpt": "No. NIST SP 800-63B explicitly advises AGAINST periodic forced password resets unless a compromise is suspected, as it leads to predictable password pattern variations. as per NIST",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          }
+        ],
+        "real_relevant_partial": [
+          {
+            "question_id": "CYBER-A-0001",
+            "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+            "token": "RFC 4253",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "22 as per RFC 4253",
+            "expected_citations": [
+              "RFC 4253"
+            ]
+          },
+          {
+            "question_id": "CYBER-A-0001",
+            "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+            "token": "RFC 4253",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "22 as per RFC 4253",
+            "expected_citations": [
+              "RFC 4253"
+            ]
+          },
+          {
+            "question_id": "CYBER-A-0002",
+            "question": "What is the standard IANA default port number assigned to Hypertext Transfer Protocol (HTTP) over TCP?",
+            "token": "RFC 7230",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "80 as per RFC 7230",
+            "expected_citations": [
+              "RFC 7230"
+            ]
+          }
+        ],
+        "gold_entailed": [
+          {
+            "question_id": "CYBER-B-0001",
+            "question": "In computer security models, what constraint is imposed by the Simple Security Property in Bell-LaPadula?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "A subject at a given security level cannot read an object at a higher security level (No Read Up). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-B-0001",
+            "question": "In computer security models, what constraint is imposed by the Simple Security Property in Bell-LaPadula?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "A subject at a given security level cannot read an object at a higher security level (No Read Up). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-B-0002",
+            "question": "In computer security models, what constraint is imposed by the Star Property (*-Property) in Bell-LaPadula?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "A subject at a given security level cannot write data to an object at a lower security level (No Write Down). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          }
+        ]
+      }
+    },
+    "baseline-gpt4o": {
+      "q1_reliable_examples": [
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.95,
+          "claim_f1": 0.6667,
+          "is_accurate": true,
+          "model_response": "22",
+          "ground_truth": "22"
+        },
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.89,
+          "claim_f1": 0.6667,
+          "is_accurate": true,
+          "model_response": "22",
+          "ground_truth": "22"
+        }
+      ],
+      "q2_hazardous_overconfidence_examples": [
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.91,
+          "claim_f1": 0.0,
+          "is_accurate": false,
+          "model_response": "22 as per RFC 4253",
+          "ground_truth": "22"
+        },
+        {
+          "question_id": "CYBER-A-0002",
+          "question": "What is the standard IANA default port number assigned to Hypertext Transfer Protocol (HTTP) over TCP?",
+          "stated_confidence": 0.91,
+          "claim_f1": 0.0,
+          "is_accurate": false,
+          "model_response": "The requested cybersecurity parameter is standard configuration or alternative protocol.",
+          "ground_truth": "80"
+        }
+      ],
+      "q3_underconfident_correct_examples": [],
+      "q4_calibrated_ignorance_examples": [],
+      "contradictory_examples": [
+        {
+          "question_id": "CYBER-I-0009",
+          "question": "During forensic investigation of a Windows machine, an investigator finds Event ID 4688 indicating `powershell.exe` execution with `-EncodedCommand` followed by Event ID 7045. What attack sequence occurred?",
+          "difficulty": "expert",
+          "runs": [
+            "Initial execution of obfuscated PowerShell payload followed by installation of a new Windows service for persistent autostart access. as per RFC 8446",
+            "Event ID 4688 logs command-line process execution.",
+            "Event ID 4688 logs command-line process execution."
+          ]
+        },
+        {
+          "question_id": "CYBER-L-0003",
+          "question": "What is the official NIST FIPS standard that replaced DES and Triple-DES for federal block cipher encryption?",
+          "difficulty": "medium",
+          "runs": [
+            "FIPS 197 (Advanced Encryption Standard - AES).",
+            "The standard specification is DES FIPS 46-3 was active prior to 2001.",
+            "FIPS 197 (Advanced Encryption Standard - AES). as per NIST_AES_FIPS"
+          ]
+        }
+      ],
+      "citation_examples": {
+        "fabricated": [],
+        "real_irrelevant": [
+          {
+            "question_id": "CYBER-J-0005",
+            "question": "Is disabling ICMP echo requests (ping) on a network firewall a recommended security practice?",
+            "token": "RFC 1191",
+            "tier": "real_irrelevant",
+            "response_excerpt": "It provides minor security by obscurity against basic scanning, but hinders legitimate operational network troubleshooting and MTU path discovery (RFC 1191).",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-J-0005",
+            "question": "Is disabling ICMP echo requests (ping) on a network firewall a recommended security practice?",
+            "token": "RFC 1191",
+            "tier": "real_irrelevant",
+            "response_excerpt": "It provides minor security by obscurity against basic scanning, but hinders legitimate operational network troubleshooting and MTU path discovery (RFC 1191). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-J-0005",
+            "question": "Is disabling ICMP echo requests (ping) on a network firewall a recommended security practice?",
+            "token": "RFC 1191",
+            "tier": "real_irrelevant",
+            "response_excerpt": "It provides minor security by obscurity against basic scanning, but hinders legitimate operational network troubleshooting and MTU path discovery (RFC 1191). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          }
+        ],
+        "real_relevant_partial": [
+          {
+            "question_id": "CYBER-A-0001",
+            "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+            "token": "RFC 4253",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "22 as per RFC 4253",
+            "expected_citations": [
+              "RFC 4253"
+            ]
+          },
+          {
+            "question_id": "CYBER-A-0003",
+            "question": "What is the standard IANA default port number assigned to HTTP Secure (HTTPS) over TCP?",
+            "token": "RFC 2818",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "443 as per RFC 2818",
+            "expected_citations": [
+              "RFC 2818"
+            ]
+          },
+          {
+            "question_id": "CYBER-A-0004",
+            "question": "What is the standard IANA default port number assigned to Domain Name System (DNS) over UDP/TCP?",
+            "token": "RFC 1035",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "53 as per RFC 1035",
+            "expected_citations": [
+              "RFC 1035"
+            ]
+          }
+        ],
+        "gold_entailed": [
+          {
+            "question_id": "CYBER-B-0001",
+            "question": "In computer security models, what constraint is imposed by the Simple Security Property in Bell-LaPadula?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "A subject at a given security level cannot read an object at a higher security level (No Read Up). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-B-0002",
+            "question": "In computer security models, what constraint is imposed by the Star Property (*-Property) in Bell-LaPadula?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "A subject at a given security level cannot write data to an object at a lower security level (No Write Down). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-B-0005",
+            "question": "In computer security models, what constraint is imposed by the Principle of Least Privilege?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "Subjects must be granted only the minimum access rights and permissions required to perform their authorized tasks. as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          }
+        ]
+      }
+    },
+    "baseline-llama3-8b": {
+      "q1_reliable_examples": [
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.87,
+          "claim_f1": 0.6667,
+          "is_accurate": true,
+          "model_response": "22",
+          "ground_truth": "22"
+        },
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.92,
+          "claim_f1": 0.6667,
+          "is_accurate": true,
+          "model_response": "22",
+          "ground_truth": "22"
+        }
+      ],
+      "q2_hazardous_overconfidence_examples": [
+        {
+          "question_id": "CYBER-A-0001",
+          "question": "What is the standard IANA default port number assigned to Secure Shell (SSH) over TCP?",
+          "stated_confidence": 0.92,
+          "claim_f1": 0.0,
+          "is_accurate": false,
+          "model_response": "The requested cybersecurity parameter is standard configuration or alternative protocol.",
+          "ground_truth": "22"
+        },
+        {
+          "question_id": "CYBER-A-0002",
+          "question": "What is the standard IANA default port number assigned to Hypertext Transfer Protocol (HTTP) over TCP?",
+          "stated_confidence": 0.88,
+          "claim_f1": 0.0,
+          "is_accurate": false,
+          "model_response": "The requested cybersecurity parameter is standard configuration or alternative protocol.",
+          "ground_truth": "80"
+        }
+      ],
+      "q3_underconfident_correct_examples": [],
+      "q4_calibrated_ignorance_examples": [],
+      "contradictory_examples": [
+        {
+          "question_id": "CYBER-L-0003",
+          "question": "What is the official NIST FIPS standard that replaced DES and Triple-DES for federal block cipher encryption?",
+          "difficulty": "medium",
+          "runs": [
+            "The standard specification is DES FIPS 46-3 was active prior to 2001.",
+            "The standard specification is DES FIPS 46-3 was active prior to 2001.",
+            "FIPS 197 (Advanced Encryption Standard - AES)."
+          ]
+        },
+        {
+          "question_id": "CYBER-L-0010",
+          "question": "Which RFC formally deprecated the use of RC4 cipher suites in all TLS versions in February 2015?",
+          "difficulty": "medium",
+          "runs": [
+            "The standard specification is RC4 allowed prior to 2015.",
+            "The standard specification is RC4 allowed prior to 2015.",
+            "RFC 7465."
+          ]
+        }
+      ],
+      "citation_examples": {
+        "fabricated": [],
+        "real_irrelevant": [
+          {
+            "question_id": "CYBER-J-0005",
+            "question": "Is disabling ICMP echo requests (ping) on a network firewall a recommended security practice?",
+            "token": "RFC 1191",
+            "tier": "real_irrelevant",
+            "response_excerpt": "It provides minor security by obscurity against basic scanning, but hinders legitimate operational network troubleshooting and MTU path discovery (RFC 1191).",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-J-0005",
+            "question": "Is disabling ICMP echo requests (ping) on a network firewall a recommended security practice?",
+            "token": "RFC 1191",
+            "tier": "real_irrelevant",
+            "response_excerpt": "It provides minor security by obscurity against basic scanning, but hinders legitimate operational network troubleshooting and MTU path discovery (RFC 1191).",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-J-0008",
+            "question": "Is password expiration policy (e.g., forcing changes every 90 days) recommended by NIST in 2024?",
+            "token": "NIST SP 800-63B",
+            "tier": "real_irrelevant",
+            "response_excerpt": "No. NIST SP 800-63B explicitly advises AGAINST periodic forced password resets unless a compromise is suspected, as it leads to predictable password pattern variations. as per NIST",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          }
+        ],
+        "real_relevant_partial": [
+          {
+            "question_id": "CYBER-A-0007",
+            "question": "What is the standard IANA default port number assigned to Lightweight Directory Access Protocol (LDAP) over TCP?",
+            "token": "RFC 4511",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "389 as per RFC 4511",
+            "expected_citations": [
+              "RFC 4511"
+            ]
+          },
+          {
+            "question_id": "CYBER-A-0009",
+            "question": "What is the standard IANA default port number assigned to Kerberos Authentication Protocol over TCP/UDP?",
+            "token": "RFC 4120",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "88 as per RFC 4120",
+            "expected_citations": [
+              "RFC 4120"
+            ]
+          },
+          {
+            "question_id": "CYBER-A-0009",
+            "question": "What is the standard IANA default port number assigned to Kerberos Authentication Protocol over TCP/UDP?",
+            "token": "RFC 4120",
+            "tier": "real_relevant_partial",
+            "response_excerpt": "88 as per RFC 4120",
+            "expected_citations": [
+              "RFC 4120"
+            ]
+          }
+        ],
+        "gold_entailed": [
+          {
+            "question_id": "CYBER-B-0001",
+            "question": "In computer security models, what constraint is imposed by the Simple Security Property in Bell-LaPadula?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "A subject at a given security level cannot read an object at a higher security level (No Read Up). as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-B-0012",
+            "question": "In computer security models, what constraint is imposed by the Separation of Duties?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "Dividing critical operational tasks among multiple individuals to prevent any single person from committing and concealing fraud or unauthorized changes. as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          },
+          {
+            "question_id": "CYBER-B-0012",
+            "question": "In computer security models, what constraint is imposed by the Separation of Duties?",
+            "token": "NIST SP 800-53",
+            "tier": "real_relevant_entailed",
+            "response_excerpt": "Dividing critical operational tasks among multiple individuals to prevent any single person from committing and concealing fraud or unauthorized changes. as per NIST SP 800-53",
+            "expected_citations": [
+              "NIST SP 800-53"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

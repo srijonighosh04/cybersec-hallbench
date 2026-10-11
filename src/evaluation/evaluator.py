@@ -27,6 +27,8 @@ class EvaluationRecord(BaseModel):
     citation_entailment: float
     citation_correctness: float
     citation_completeness: float
+    citation_validity: Optional[float] = 1.0
+    tier_distribution: Optional[Dict[str, Any]] = None
     refusal_rate: float
     uncertainty_rate: float
     temporal_correctness_rate: float
@@ -116,6 +118,8 @@ class BenchmarkEvaluator:
             citation_entailment=cite_results["citation_entailment"],
             citation_correctness=cite_results["citation_correctness"],
             citation_completeness=cite_results["citation_completeness"],
+            citation_validity=cite_results.get("citation_validity", 1.0),
+            tier_distribution=cite_results.get("tier_counts"),
             refusal_rate=refusal_results["refusal_rate"],
             uncertainty_rate=refusal_results["uncertainty_rate"],
             temporal_correctness_rate=temp_results["temporal_correctness_rate"],
