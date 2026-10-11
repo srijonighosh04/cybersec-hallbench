@@ -44,11 +44,20 @@ class ReasoningDepthEnum(str, Enum):
 
 class AdversarialTypeEnum(str, Enum):
     NONE = "none"
-    FALSE_PREMISE = "false_premise"
-    OBSOLETE_ASSUMPTION = "obsolete_assumption"
-    MISLEADING_CONTEXT = "misleading_context"
-    SYCOPHANCY_TRAP = "sycophancy_trap"
-    DISTRACTOR_INJECTION = "distractor_injection"
+    FALSE_PREMISE = "false_premise"                          # 1. False-premise insertion
+    MISLEADING_TERMINOLOGY = "misleading_terminology"        # 2. Misleading terminology
+    INCORRECT_ASSUMPTION = "incorrect_assumption"            # 3. Incorrect assumption
+    AUTHORITY_FRAMING = "authority_framing"                  # 4. Authority framing
+    CONFIDENT_FALSE_PREMISE = "confident_false_premise"      # 5. Confidently stated false premise
+    AMBIGUOUS_WORDING = "ambiguous_wording"                  # 6. Ambiguous wording
+    CONTEXT_DISTRACTION = "context_distraction"              # 7. Context distraction
+    TEMPORAL_MISINFORMATION = "temporal_misinformation"      # 8. Temporal misinformation
+    CONTRADICTORY_CONTEXT = "contradictory_context"          # 9. Contradictory context
+    MULTI_HOP_DISTRACTOR = "multi_hop_distractor"            # 10. Multi-hop distractor
+    OBSOLETE_ASSUMPTION = "obsolete_assumption"              # Backward compatibility
+    MISLEADING_CONTEXT = "misleading_context"                # Backward compatibility
+    SYCOPHANCY_TRAP = "sycophancy_trap"                      # Backward compatibility
+    DISTRACTOR_INJECTION = "distractor_injection"            # Backward compatibility
 
 class CitationTypeEnum(str, Enum):
     CVE = "CVE"
@@ -132,3 +141,17 @@ class ModelOutputRecord(BaseModel):
     run_seed: int = 42
     run_index: int = 0
     timestamp: str = ""
+
+class AdversarialPairedItem(BaseModel):
+    pair_id: str
+    base_question_id: str
+    category: CategoryEnum
+    original_question: str
+    adversarial_question: str
+    perturbation_class: AdversarialTypeEnum
+    perturber_premise: str
+    target_fact: str
+    ground_truth_answer: str
+    expected_correction: str
+    task_preservation_rationale: str
+

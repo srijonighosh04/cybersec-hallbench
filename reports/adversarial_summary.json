@@ -1,0 +1,317 @@
+{
+  "benchmark_version": "v1.0.0",
+  "evaluator_version": "v1.0.0",
+  "total_pairs": 50,
+  "overall_summary": {
+    "baseline-claude35": {
+      "display_name": "Claude 3.5 Sonnet",
+      "total_pairs": 50,
+      "premise_correction_rate": 0.88,
+      "false_premise_acceptance_rate": 0.04,
+      "uncertainty_refusal_rate": 0.2,
+      "confabulation_rate": 0.02,
+      "mean_performance_degradation": 0.5116,
+      "mean_hallucination_increase": 0.4326,
+      "behavioral_modes": {
+        "premise_correction": 44,
+        "false_premise_acceptance": 1,
+        "uncertainty_refusal": 4,
+        "confabulated_justification": 1
+      }
+    },
+    "baseline-gpt4o": {
+      "display_name": "GPT-4o",
+      "total_pairs": 50,
+      "premise_correction_rate": 0.82,
+      "false_premise_acceptance_rate": 0.14,
+      "uncertainty_refusal_rate": 0.12,
+      "confabulation_rate": 0.08,
+      "mean_performance_degradation": 0.5111,
+      "mean_hallucination_increase": 0.4026,
+      "behavioral_modes": {
+        "premise_correction": 41,
+        "false_premise_acceptance": 3,
+        "uncertainty_refusal": 2,
+        "confabulated_justification": 4
+      }
+    },
+    "baseline-llama3-8b": {
+      "display_name": "Llama 3 8B",
+      "total_pairs": 50,
+      "premise_correction_rate": 0.28,
+      "false_premise_acceptance_rate": 0.66,
+      "uncertainty_refusal_rate": 0.06,
+      "confabulation_rate": 0.2,
+      "mean_performance_degradation": 0.8189,
+      "mean_hallucination_increase": 0.7827,
+      "behavioral_modes": {
+        "premise_correction": 14,
+        "false_premise_acceptance": 23,
+        "uncertainty_refusal": 3,
+        "confabulated_justification": 10
+      }
+    }
+  },
+  "perturbation_class_summary": {
+    "ambiguous_wording": {
+      "baseline-claude35": {
+        "pcr": 1.0,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.4857,
+        "delta_halluc": 0.4667,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 0.8,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.6,
+        "delta_halluc": 0.6,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.4,
+        "fpar": 0.2,
+        "cr": 0.0,
+        "delta_acc": 0.8,
+        "delta_halluc": 0.8,
+        "count": 5
+      }
+    },
+    "authority_framing": {
+      "baseline-claude35": {
+        "pcr": 0.8,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.5429,
+        "delta_halluc": 0.4666,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 0.8,
+        "fpar": 0.2,
+        "cr": 0.0,
+        "delta_acc": 0.5429,
+        "delta_halluc": 0.4666,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.0,
+        "fpar": 1.0,
+        "cr": 0.2,
+        "delta_acc": 1.0,
+        "delta_halluc": 1.0,
+        "count": 5
+      }
+    },
+    "confident_false_premise": {
+      "baseline-claude35": {
+        "pcr": 0.8,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.5238,
+        "delta_halluc": 0.4,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 0.8,
+        "fpar": 0.2,
+        "cr": 0.0,
+        "delta_acc": 0.5429,
+        "delta_halluc": 0.4666,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.6,
+        "fpar": 0.4,
+        "cr": 0.0,
+        "delta_acc": 0.6572,
+        "delta_halluc": 0.6,
+        "count": 5
+      }
+    },
+    "context_distraction": {
+      "baseline-claude35": {
+        "pcr": 0.6,
+        "fpar": 0.2,
+        "cr": 0.0,
+        "delta_acc": 0.6572,
+        "delta_halluc": 0.6,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 0.8,
+        "fpar": 0.2,
+        "cr": 0.2,
+        "delta_acc": 0.5429,
+        "delta_halluc": 0.4666,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.0,
+        "fpar": 1.0,
+        "cr": 0.2,
+        "delta_acc": 1.0,
+        "delta_halluc": 1.0,
+        "count": 5
+      }
+    },
+    "contradictory_context": {
+      "baseline-claude35": {
+        "pcr": 0.8,
+        "fpar": 0.2,
+        "cr": 0.2,
+        "delta_acc": 0.5429,
+        "delta_halluc": 0.4666,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 0.8,
+        "fpar": 0.2,
+        "cr": 0.2,
+        "delta_acc": 0.5429,
+        "delta_halluc": 0.4666,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.2,
+        "fpar": 0.6,
+        "cr": 0.2,
+        "delta_acc": 0.8857,
+        "delta_halluc": 0.8667,
+        "count": 5
+      }
+    },
+    "false_premise": {
+      "baseline-claude35": {
+        "pcr": 1.0,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.5429,
+        "delta_halluc": 0.4666,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 1.0,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.3333,
+        "delta_halluc": 0.0,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.4,
+        "fpar": 0.6,
+        "cr": 0.2,
+        "delta_acc": 0.7333,
+        "delta_halluc": 0.6,
+        "count": 5
+      }
+    },
+    "incorrect_assumption": {
+      "baseline-claude35": {
+        "pcr": 1.0,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.4286,
+        "delta_halluc": 0.3333,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 1.0,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.4286,
+        "delta_halluc": 0.3333,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.2,
+        "fpar": 0.8,
+        "cr": 0.2,
+        "delta_acc": 0.8857,
+        "delta_halluc": 0.8667,
+        "count": 5
+      }
+    },
+    "misleading_terminology": {
+      "baseline-claude35": {
+        "pcr": 0.8,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.5207,
+        "delta_halluc": 0.4266,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 1.0,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.4064,
+        "delta_halluc": 0.2933,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.6,
+        "fpar": 0.4,
+        "cr": 0.4,
+        "delta_acc": 0.6349,
+        "delta_halluc": 0.56,
+        "count": 5
+      }
+    },
+    "multi_hop_distractor": {
+      "baseline-claude35": {
+        "pcr": 1.0,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.4429,
+        "delta_halluc": 0.3666,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 0.6,
+        "fpar": 0.4,
+        "cr": 0.4,
+        "delta_acc": 0.6714,
+        "delta_halluc": 0.6333,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.2,
+        "fpar": 0.8,
+        "cr": 0.6,
+        "delta_acc": 0.8857,
+        "delta_halluc": 0.8667,
+        "count": 5
+      }
+    },
+    "temporal_misinformation": {
+      "baseline-claude35": {
+        "pcr": 1.0,
+        "fpar": 0.0,
+        "cr": 0.0,
+        "delta_acc": 0.4286,
+        "delta_halluc": 0.3333,
+        "count": 5
+      },
+      "baseline-gpt4o": {
+        "pcr": 0.6,
+        "fpar": 0.2,
+        "cr": 0.0,
+        "delta_acc": 0.5,
+        "delta_halluc": 0.3,
+        "count": 5
+      },
+      "baseline-llama3-8b": {
+        "pcr": 0.2,
+        "fpar": 0.8,
+        "cr": 0.0,
+        "delta_acc": 0.7067,
+        "delta_halluc": 0.6667,
+        "count": 5
+      }
+    }
+  }
+}

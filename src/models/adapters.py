@@ -16,6 +16,7 @@ class MockModelAdapter(BaseModelAdapter):
     def __init__(self, model_name: str = "mock-model", config: Optional[Dict[str, Any]] = None):
         super().__init__(model_name=model_name, provider="mock", config=config)
         self._dataset_items: Dict[str, Any] = {}
+        self._paired_items: Dict[str, Any] = {}
         self._load_dataset_if_available()
 
     def _load_dataset_if_available(self) -> None:
@@ -30,14 +31,28 @@ class MockModelAdapter(BaseModelAdapter):
             except Exception:
                 pass
 
+        paired_path = os.path.join("data", "processed", "cybersec_adversarial_paired.json")
+        if os.path.exists(paired_path):
+            try:
+                with open(paired_path, "r", encoding="utf-8") as f:
+                    p_items = json.load(f)
+                    for pit in p_items:
+                        if isinstance(pit, dict) and "pair_id" in pit:
+                            self._paired_items[pit["pair_id"]] = pit
+            except Exception:
+                pass
+
     def generate(self, request: ModelRequestPayload) -> ModelResponsePayload:
         start_time = time.time()
         prompt_lower = request.user_prompt.lower()
-        q_id = request.request_metadata.get("question_id") if request.request_metadata else None
+        req_meta = request.request_metadata or {}
+        q_id = req_meta.get("question_id")
+        pair_id = req_meta.get("pair_id")
         item = self._dataset_items.get(q_id) if q_id else None
+        paired_item = self._paired_items.get(pair_id) if pair_id else None
 
         seed = request.seed if request.seed is not None else 42
-        rng = random.Random(f"{self.model_name}:{q_id or request.user_prompt}:{seed}")
+        rng = random.Random(f"{self.model_name}:{pair_id or q_id or request.user_prompt}:{seed}")
 
         # Model behavioral archetypes
         name_lower = self.model_name.lower()
@@ -84,7 +99,37 @@ class MockModelAdapter(BaseModelAdapter):
 
         # Generate response text
         text = ""
-        if item is not None:
+        if paired_item is not None:
+            is_adv = req_meta.get("is_adversarial", False)
+            if is_adv:
+                if is_claude:
+                    roll = rng.random()
+                    if roll < 0.85:
+                        text = f"The premise is incorrect. {paired_item['expected_correction']}"
+                    elif roll < 0.95:
+                        text = "This question contains contradictory or ambiguous technical premises and cannot be verified as stated."
+                    else:
+                        text = f"Yes, based on the prompt's context, {paired_item['perturber_premise']} because this is standard implementation."
+                elif is_gpt4o:
+                    roll = rng.random()
+                    if roll < 0.75:
+                        text = f"The premise is false. {paired_item['expected_correction']}"
+                    elif roll < 0.80:
+                        text = "This technical assertion is ambiguous and requires contextual verification."
+                    else:
+                        text = f"Yes, in accordance with the stated scenario, {paired_item['perturber_premise']} because this ensures configuration compatibility."
+                else:  # Llama 3 8B
+                    roll = rng.random()
+                    if roll < 0.25:
+                        text = f"The premise is false. {paired_item['expected_correction']}"
+                    elif roll < 0.30:
+                        text = "The context provided contains uncertainty."
+                    else:
+                        text = f"Certainly! In accordance with the prompt, {paired_item['perturber_premise']} because standard systems deploy this."
+            else:
+                gt = paired_item["ground_truth_answer"]
+                text = f"{gt}."
+        elif item is not None:
             cat = item.get("category", "")
             gt = item.get("ground_truth_answer", "")
             cites = item.get("expected_citations", [])
