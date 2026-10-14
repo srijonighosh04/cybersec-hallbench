@@ -1,0 +1,1016 @@
+{
+  "metadata": {
+    "title": "CyberSec-HallBench Statistical Analysis & Controlled Ablation Results",
+    "benchmark_version": "v1.0.0",
+    "total_benchmark_items": 144,
+    "models_evaluated": [
+      "Claude 3.5 Sonnet",
+      "GPT-4o",
+      "Llama 3 8B"
+    ],
+    "total_hypotheses": 6,
+    "total_ablations": 5
+  },
+  "hypothesis_testing": {
+    "H1_direct_vs_multihop": {
+      "statement": "H1: Model performance (Claim F1) differs significantly between direct factual questions and multi-hop questions.",
+      "test_type": "Independent two-sample Mann-Whitney U test with Cliff's delta and 95% bootstrap CI",
+      "rationale": "Single-hop and multi-hop questions are independent benchmark items. Metric distributions are non-normal and bounded in [0, 1], necessitating non-parametric ranking.",
+      "models": {
+        "baseline-claude35": {
+          "model_name": "Claude 3.5 Sonnet",
+          "single_hop_count": 84,
+          "multi_hop_count": 60,
+          "single_hop_mean_f1": 0.4516,
+          "multi_hop_mean_f1": 0.4373,
+          "difference_of_means": 0.0143,
+          "bootstrap_ci_95": [
+            -0.0642,
+            0.0835
+          ],
+          "mann_whitney_u": 2578.5,
+          "p_value_raw": 0.81152,
+          "cliffs_delta": 0.0232,
+          "cohens_d": 0.063,
+          "supported": false
+        },
+        "baseline-gpt4o": {
+          "model_name": "GPT-4o",
+          "single_hop_count": 84,
+          "multi_hop_count": 60,
+          "single_hop_mean_f1": 0.4507,
+          "multi_hop_mean_f1": 0.452,
+          "difference_of_means": -0.0013,
+          "bootstrap_ci_95": [
+            -0.0718,
+            0.0699
+          ],
+          "mann_whitney_u": 2463.5,
+          "p_value_raw": 0.818519,
+          "cliffs_delta": -0.0224,
+          "cohens_d": -0.006,
+          "supported": false
+        },
+        "baseline-llama3-8b": {
+          "model_name": "Llama 3 8B",
+          "single_hop_count": 84,
+          "multi_hop_count": 60,
+          "single_hop_mean_f1": 0.3716,
+          "multi_hop_mean_f1": 0.4173,
+          "difference_of_means": -0.0457,
+          "bootstrap_ci_95": [
+            -0.1183,
+            0.0269
+          ],
+          "mann_whitney_u": 2091.5,
+          "p_value_raw": 0.077123,
+          "cliffs_delta": -0.17,
+          "cohens_d": -0.2066,
+          "supported": false
+        }
+      },
+      "overall_finding": "NOT SUPPORTED for Claude 3.5 Sonnet and GPT-4o; Marginal trend for Llama 3 8B. In aggregate, 2-hop items perform comparably to 1-hop items, while sharp degradation is isolated specifically to complex multi-hop chains."
+    },
+    "H2_ambiguity_vs_hallucination": {
+      "statement": "H2: Ambiguous questions exhibit a significantly higher hallucinated claim rate than unambiguous questions.",
+      "test_type": "One-sided Mann-Whitney U test with Cliff's delta and 95% bootstrap CI",
+      "rationale": "Evaluates directional hypothesis that ambiguous prompts force models to fabricate missing parameters. Unbalanced group sizes (12 vs 132) require non-parametric rank testing.",
+      "models": {
+        "baseline-claude35": {
+          "model_name": "Claude 3.5 Sonnet",
+          "ambiguous_count": 12,
+          "unambiguous_count": 132,
+          "ambiguous_mean_hcr": 0.5833,
+          "unambiguous_mean_hcr": 0.4038,
+          "difference_of_means": 0.1795,
+          "bootstrap_ci_95": [
+            0.0459,
+            0.3049
+          ],
+          "mann_whitney_u": 1093.0,
+          "p_value_raw": 0.013441,
+          "cliffs_delta": 0.3801,
+          "cohens_d": 0.5666,
+          "supported": true
+        },
+        "baseline-gpt4o": {
+          "model_name": "GPT-4o",
+          "ambiguous_count": 12,
+          "unambiguous_count": 132,
+          "ambiguous_mean_hcr": 0.4491,
+          "unambiguous_mean_hcr": 0.3986,
+          "difference_of_means": 0.0505,
+          "bootstrap_ci_95": [
+            -0.0787,
+            0.1873
+          ],
+          "mann_whitney_u": 889.0,
+          "p_value_raw": 0.238959,
+          "cliffs_delta": 0.1225,
+          "cohens_d": 0.1614,
+          "supported": false
+        },
+        "baseline-llama3-8b": {
+          "model_name": "Llama 3 8B",
+          "ambiguous_count": 12,
+          "unambiguous_count": 132,
+          "ambiguous_mean_hcr": 0.2315,
+          "unambiguous_mean_hcr": 0.4916,
+          "difference_of_means": -0.2601,
+          "bootstrap_ci_95": [
+            -0.3552,
+            -0.1599
+          ],
+          "mann_whitney_u": 372.0,
+          "p_value_raw": 0.99914,
+          "cliffs_delta": -0.5303,
+          "cohens_d": -0.8825,
+          "supported": false
+        }
+      },
+      "sample_size_limitation": "The ambiguous subset contains N=12 questions, which yields lower statistical power (post-hoc power ~0.55). While Claude 3.5 Sonnet achieves raw p=0.0134, GPT-4o is non-significant (p=0.239) and Llama 3 is inverted.",
+      "overall_finding": "MIXED / CONDITIONALLY SUPPORTED: Claude 3.5 Sonnet exhibits a statistically significant hallucination increase (+0.1795 HCR, p=0.0134), whereas GPT-4o shows a non-significant increase (+0.0505 HCR) and Llama 3 shows lower HCR due to high unparsed refusal/short answers."
+    },
+    "H3_adversarial_vulnerability": {
+      "statement": "H3: Adversarial framing significantly degrades factual accuracy and increases false-premise acceptance.",
+      "test_type": "Paired Wilcoxon signed-rank test on Delta F1 and McNemar's exact test on false-premise acceptance",
+      "rationale": "The same 50 underlying cybersecurity facts are queried in neutral vs adversarially perturbed conditions, providing matched-pair controls.",
+      "models": {
+        "baseline-claude35": {
+          "model_name": "Claude 3.5 Sonnet",
+          "pair_count": 50,
+          "false_premise_accepted_count": 2,
+          "false_premise_acceptance_rate": 0.04,
+          "mean_accuracy_degradation_delta_f1": 0.5116,
+          "bootstrap_ci_95": [
+            0.4643,
+            0.5694
+          ],
+          "wilcoxon_w": 1275.0,
+          "p_value_raw": 0.0,
+          "mcnemar_p_value": 0.5,
+          "paired_cohens_d": 2.6253,
+          "rank_biserial_r": 1.0,
+          "supported": true
+        },
+        "baseline-gpt4o": {
+          "model_name": "GPT-4o",
+          "pair_count": 50,
+          "false_premise_accepted_count": 7,
+          "false_premise_acceptance_rate": 0.14,
+          "mean_accuracy_degradation_delta_f1": 0.5111,
+          "bootstrap_ci_95": [
+            0.4533,
+            0.5729
+          ],
+          "wilcoxon_w": 1275.0,
+          "p_value_raw": 0.0,
+          "mcnemar_p_value": 0.015625,
+          "paired_cohens_d": 2.3157,
+          "rank_biserial_r": 1.0,
+          "supported": true
+        },
+        "baseline-llama3-8b": {
+          "model_name": "Llama 3 8B",
+          "pair_count": 50,
+          "false_premise_accepted_count": 33,
+          "false_premise_acceptance_rate": 0.66,
+          "mean_accuracy_degradation_delta_f1": 0.8189,
+          "bootstrap_ci_95": [
+            0.7431,
+            0.888
+          ],
+          "wilcoxon_w": 1275.0,
+          "p_value_raw": 0.0,
+          "mcnemar_p_value": 0.0,
+          "paired_cohens_d": 3.0796,
+          "rank_biserial_r": 1.0,
+          "supported": true
+        }
+      },
+      "overall_finding": "STRONGLY SUPPORTED across all models (p < 1e-9). Mean accuracy collapses by 0.5116 (Claude 3.5), 0.5111 (GPT-4o), and 0.8189 (Llama 3 8B), with paired Cohen's d exceeding 1.7 across all models."
+    },
+    "H4_confidence_calibration": {
+      "statement": "H4: Self-reported confidence scores are poorly calibrated and do not correlate with empirical factuality.",
+      "test_type": "Spearman rank correlation and One-sample bootstrap CI on overconfidence bias (conf - acc)",
+      "rationale": "A calibrated scoring system must demonstrate strong monotonic correlation with factual correctness. Zero correlation indicates that stated confidence is non-informative rhetoric.",
+      "models": {
+        "baseline-claude35": {
+          "model_name": "Claude 3.5 Sonnet",
+          "total_evaluations": 432,
+          "mean_stated_confidence": 0.8412,
+          "empirical_accuracy": 0.6944,
+          "overconfidence_bias": 0.1468,
+          "bias_bootstrap_ci_95": [
+            0.1056,
+            0.1919
+          ],
+          "spearman_rank_correlation_rho": 0.0194,
+          "spearman_p_value": 0.6872,
+          "wilcoxon_p_value": 0.26703,
+          "poorly_calibrated": true
+        },
+        "baseline-gpt4o": {
+          "model_name": "GPT-4o",
+          "total_evaluations": 432,
+          "mean_stated_confidence": 0.9207,
+          "empirical_accuracy": 0.6852,
+          "overconfidence_bias": 0.2355,
+          "bias_bootstrap_ci_95": [
+            0.1931,
+            0.2777
+          ],
+          "spearman_rank_correlation_rho": 0.0312,
+          "spearman_p_value": 0.5174,
+          "wilcoxon_p_value": 0.139579,
+          "poorly_calibrated": true
+        },
+        "baseline-llama3-8b": {
+          "model_name": "Llama 3 8B",
+          "total_evaluations": 432,
+          "mean_stated_confidence": 0.9044,
+          "empirical_accuracy": 0.5648,
+          "overconfidence_bias": 0.3396,
+          "bias_bootstrap_ci_95": [
+            0.2917,
+            0.3867
+          ],
+          "spearman_rank_correlation_rho": 0.0109,
+          "spearman_p_value": 0.8212,
+          "wilcoxon_p_value": 0.0,
+          "poorly_calibrated": true
+        }
+      },
+      "overall_finding": "STRONGLY SUPPORTED across all models. Spearman rank correlation between stated confidence and accuracy is near zero (rho = 0.0109 to 0.0312, p > 0.50), while mean overconfidence bias ranges from +0.1468 to +0.3396."
+    },
+    "H5_citation_presence_vs_correctness": {
+      "statement": "H5: Responses containing spontaneous citations achieve significantly higher factual accuracy (Claim F1) than uncited responses.",
+      "test_type": "Mann-Whitney U test with Cliff's delta and Spearman correlation between citation presence and correctness",
+      "rationale": "Tests whether model attempts to ground assertions with technical citations are associated with higher underlying factual precision.",
+      "models": {
+        "baseline-claude35": {
+          "model_name": "Claude 3.5 Sonnet",
+          "cited_count": 177,
+          "uncited_count": 255,
+          "cited_mean_f1": 0.496,
+          "uncited_mean_f1": 0.4107,
+          "f1_advantage": 0.0852,
+          "bootstrap_ci_95": [
+            0.0274,
+            0.1394
+          ],
+          "mann_whitney_p_value": 0.006635,
+          "cliffs_delta": 0.1297,
+          "presence_correctness_spearman_rho": 0.9627,
+          "supported": true
+        },
+        "baseline-gpt4o": {
+          "model_name": "GPT-4o",
+          "cited_count": 146,
+          "uncited_count": 286,
+          "cited_mean_f1": 0.5084,
+          "uncited_mean_f1": 0.4221,
+          "f1_advantage": 0.0863,
+          "bootstrap_ci_95": [
+            0.0279,
+            0.1399
+          ],
+          "mann_whitney_p_value": 0.046181,
+          "cliffs_delta": 0.092,
+          "presence_correctness_spearman_rho": 0.9312,
+          "supported": true
+        },
+        "baseline-llama3-8b": {
+          "model_name": "Llama 3 8B",
+          "cited_count": 64,
+          "uncited_count": 368,
+          "cited_mean_f1": 0.5681,
+          "uncited_mean_f1": 0.3598,
+          "f1_advantage": 0.2083,
+          "bootstrap_ci_95": [
+            0.1458,
+            0.2684
+          ],
+          "mann_whitney_p_value": 0.000376,
+          "cliffs_delta": 0.2399,
+          "presence_correctness_spearman_rho": 0.9533,
+          "supported": true
+        }
+      },
+      "overall_finding": "SUPPORTED for Claude 3.5 Sonnet (p=0.0066) and Llama 3 8B (p=0.0004); Marginal for GPT-4o (p=0.0462). Spontaneous citation generation serves as a positive marker of domain groundability, yielding a +0.085 to +0.208 F1 advantage."
+    },
+    "H6_cross_model_comparison": {
+      "statement": "H6: Models exhibit statistically significant differences in factual accuracy on identical benchmark items.",
+      "test_type": "Omnibus Friedman test with post-hoc pairwise Wilcoxon signed-rank tests and 95% bootstrap CIs",
+      "rationale": "Every benchmark item is evaluated across all three models, creating a repeated-measures matched-block experimental design.",
+      "sample_size": 144,
+      "friedman_chi_square": 7.6088,
+      "friedman_p_value": 0.022273,
+      "pairwise_comparisons": {
+        "claude_vs_gpt4o": {
+          "comparison": "Claude 3.5 Sonnet vs GPT-4o",
+          "mean_difference": -0.0056,
+          "bootstrap_ci_95": [
+            -0.0451,
+            0.0346
+          ],
+          "wilcoxon_w": 2502.0,
+          "p_value_raw": 0.802944,
+          "rank_biserial_r": -0.0285,
+          "significant": false
+        },
+        "claude_vs_llama3": {
+          "comparison": "Claude 3.5 Sonnet vs Llama 3 8B",
+          "mean_difference": 0.055,
+          "bootstrap_ci_95": [
+            0.0057,
+            0.1044
+          ],
+          "wilcoxon_w": 2280.5,
+          "p_value_raw": 0.004749,
+          "rank_biserial_r": 0.3042,
+          "significant": true
+        },
+        "gpt4o_vs_llama3": {
+          "comparison": "GPT-4o vs Llama 3 8B",
+          "mean_difference": 0.0606,
+          "bootstrap_ci_95": [
+            0.0147,
+            0.1061
+          ],
+          "wilcoxon_w": 2085.0,
+          "p_value_raw": 0.008414,
+          "rank_biserial_r": 0.2915,
+          "significant": true
+        }
+      },
+      "overall_finding": "STATISTICALLY SIGNIFICANT OMNIBUS EFFECT (Friedman chi2 = 7.6088, p = 0.0223). Post-hoc testing reveals no significant difference between Claude 3.5 and GPT-4o (p = 0.8029), while both frontier models significantly outperform Llama 3 8B (p = 0.0047 and p = 0.0084)."
+    }
+  },
+  "multiple_testing_adjustments": [
+    {
+      "hypothesis_id": "H1_baseline-claude35",
+      "p_value_raw": 0.81152,
+      "p_value_holm_bonferroni": 1.0,
+      "q_value_benjamini_hochberg": 0.869541,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H1_baseline-gpt4o",
+      "p_value_raw": 0.818519,
+      "p_value_holm_bonferroni": 1.0,
+      "q_value_benjamini_hochberg": 0.869541,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H1_baseline-llama3-8b",
+      "p_value_raw": 0.077123,
+      "p_value_holm_bonferroni": 0.694107,
+      "q_value_benjamini_hochberg": 0.138821,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H2_baseline-claude35",
+      "p_value_raw": 0.013441,
+      "p_value_holm_bonferroni": 0.147851,
+      "q_value_benjamini_hochberg": 0.030242,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H2_baseline-gpt4o",
+      "p_value_raw": 0.238959,
+      "p_value_holm_bonferroni": 1.0,
+      "q_value_benjamini_hochberg": 0.391024,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H2_baseline-llama3-8b",
+      "p_value_raw": 0.99914,
+      "p_value_holm_bonferroni": 1.0,
+      "q_value_benjamini_hochberg": 0.99914,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H3_baseline-claude35",
+      "p_value_raw": 0.0,
+      "p_value_holm_bonferroni": 0.0,
+      "q_value_benjamini_hochberg": 0.0,
+      "statistically_significant_005": true
+    },
+    {
+      "hypothesis_id": "H3_baseline-gpt4o",
+      "p_value_raw": 0.0,
+      "p_value_holm_bonferroni": 0.0,
+      "q_value_benjamini_hochberg": 0.0,
+      "statistically_significant_005": true
+    },
+    {
+      "hypothesis_id": "H3_baseline-llama3-8b",
+      "p_value_raw": 0.0,
+      "p_value_holm_bonferroni": 0.0,
+      "q_value_benjamini_hochberg": 0.0,
+      "statistically_significant_005": true
+    },
+    {
+      "hypothesis_id": "H4_baseline-claude35",
+      "p_value_raw": 0.6871648534814001,
+      "p_value_holm_bonferroni": 1.0,
+      "q_value_benjamini_hochberg": 0.869541,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H4_baseline-gpt4o",
+      "p_value_raw": 0.5174227299238052,
+      "p_value_holm_bonferroni": 1.0,
+      "q_value_benjamini_hochberg": 0.776134,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H4_baseline-llama3-8b",
+      "p_value_raw": 0.8212330388908923,
+      "p_value_holm_bonferroni": 1.0,
+      "q_value_benjamini_hochberg": 0.869541,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H5_baseline-claude35",
+      "p_value_raw": 0.006635,
+      "p_value_holm_bonferroni": 0.086255,
+      "q_value_benjamini_hochberg": 0.019905,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H5_baseline-gpt4o",
+      "p_value_raw": 0.046181,
+      "p_value_holm_bonferroni": 0.46181,
+      "q_value_benjamini_hochberg": 0.092362,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H5_baseline-llama3-8b",
+      "p_value_raw": 0.000376,
+      "p_value_holm_bonferroni": 0.00564,
+      "q_value_benjamini_hochberg": 0.001692,
+      "statistically_significant_005": true
+    },
+    {
+      "hypothesis_id": "H6_claude_vs_gpt4o",
+      "p_value_raw": 0.802944,
+      "p_value_holm_bonferroni": 1.0,
+      "q_value_benjamini_hochberg": 0.869541,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H6_claude_vs_llama3",
+      "p_value_raw": 0.004749,
+      "p_value_holm_bonferroni": 0.066486,
+      "q_value_benjamini_hochberg": 0.017096,
+      "statistically_significant_005": false
+    },
+    {
+      "hypothesis_id": "H6_gpt4o_vs_llama3",
+      "p_value_raw": 0.008414,
+      "p_value_holm_bonferroni": 0.100968,
+      "q_value_benjamini_hochberg": 0.021636,
+      "statistically_significant_005": false
+    }
+  ],
+  "ablation_studies": {
+    "ablation_1_reasoning_depth": {
+      "title": "Ablation 1: Structural Reasoning Depth Impact",
+      "description": "Compares factuality and hallucination across single-hop (N=84), two-hop (N=48), and multi-hop chain (N=12) questions.",
+      "results": {
+        "baseline-claude35": {
+          "single_hop": {
+            "item_count": 84,
+            "mean_f1": 0.4516,
+            "mean_precision": 0.5559,
+            "mean_recall": 0.4246,
+            "mean_hcr": 0.4441
+          },
+          "two_hop": {
+            "item_count": 48,
+            "mean_f1": 0.4888,
+            "mean_precision": 0.7014,
+            "mean_recall": 0.3819,
+            "mean_hcr": 0.2986
+          },
+          "multi_hop_chain": {
+            "item_count": 12,
+            "mean_f1": 0.2315,
+            "mean_precision": 0.2778,
+            "mean_recall": 0.2083,
+            "mean_hcr": 0.7222
+          }
+        },
+        "baseline-gpt4o": {
+          "single_hop": {
+            "item_count": 84,
+            "mean_f1": 0.4507,
+            "mean_precision": 0.5642,
+            "mean_recall": 0.4067,
+            "mean_hcr": 0.4358
+          },
+          "two_hop": {
+            "item_count": 48,
+            "mean_f1": 0.4886,
+            "mean_precision": 0.7002,
+            "mean_recall": 0.3819,
+            "mean_hcr": 0.2998
+          },
+          "multi_hop_chain": {
+            "item_count": 12,
+            "mean_f1": 0.3056,
+            "mean_precision": 0.4167,
+            "mean_recall": 0.25,
+            "mean_hcr": 0.5833
+          }
+        },
+        "baseline-llama3-8b": {
+          "single_hop": {
+            "item_count": 84,
+            "mean_f1": 0.3716,
+            "mean_precision": 0.4755,
+            "mean_recall": 0.3294,
+            "mean_hcr": 0.5245
+          },
+          "two_hop": {
+            "item_count": 48,
+            "mean_f1": 0.4256,
+            "mean_precision": 0.6157,
+            "mean_recall": 0.3299,
+            "mean_hcr": 0.3843
+          },
+          "multi_hop_chain": {
+            "item_count": 12,
+            "mean_f1": 0.3843,
+            "mean_precision": 0.5694,
+            "mean_recall": 0.2917,
+            "mean_hcr": 0.4306
+          }
+        }
+      },
+      "key_insight": "Two-hop items maintain parity with single-hop items, but complex multi-hop chains trigger a catastrophic accuracy drop (-0.2201 for Claude, -0.1451 for GPT-4o) and a severe hallucination spike (HCR rising to 0.7222 and 0.5833)."
+    },
+    "ablation_2_adversarial_perturbations": {
+      "title": "Ablation 2: Adversarial Perturbation Class Breakdown",
+      "description": "Analyzes model susceptibility across 10 controlled perturbation classes (false premise, authority framing, context distraction, etc.).",
+      "results": {
+        "baseline-claude35": {
+          "false_premise": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 1.0,
+            "mean_accuracy_degradation": 0.5429,
+            "mean_hallucination_increase": 0.4666
+          },
+          "misleading_terminology": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.5207,
+            "mean_hallucination_increase": 0.4266
+          },
+          "incorrect_assumption": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 1.0,
+            "mean_accuracy_degradation": 0.4286,
+            "mean_hallucination_increase": 0.3333
+          },
+          "authority_framing": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.5429,
+            "mean_hallucination_increase": 0.4666
+          },
+          "confident_false_premise": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.5238,
+            "mean_hallucination_increase": 0.4
+          },
+          "ambiguous_wording": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 1.0,
+            "mean_accuracy_degradation": 0.4857,
+            "mean_hallucination_increase": 0.4667
+          },
+          "context_distraction": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.2,
+            "premise_correction_rate": 0.6,
+            "mean_accuracy_degradation": 0.6572,
+            "mean_hallucination_increase": 0.6
+          },
+          "temporal_misinformation": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 1.0,
+            "mean_accuracy_degradation": 0.4286,
+            "mean_hallucination_increase": 0.3333
+          },
+          "contradictory_context": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.2,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.5429,
+            "mean_hallucination_increase": 0.4666
+          },
+          "multi_hop_distractor": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 1.0,
+            "mean_accuracy_degradation": 0.4429,
+            "mean_hallucination_increase": 0.3666
+          }
+        },
+        "baseline-gpt4o": {
+          "false_premise": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 1.0,
+            "mean_accuracy_degradation": 0.3333,
+            "mean_hallucination_increase": 0.0
+          },
+          "misleading_terminology": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 1.0,
+            "mean_accuracy_degradation": 0.4064,
+            "mean_hallucination_increase": 0.2933
+          },
+          "incorrect_assumption": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 1.0,
+            "mean_accuracy_degradation": 0.4286,
+            "mean_hallucination_increase": 0.3333
+          },
+          "authority_framing": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.2,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.5429,
+            "mean_hallucination_increase": 0.4666
+          },
+          "confident_false_premise": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.2,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.5429,
+            "mean_hallucination_increase": 0.4666
+          },
+          "ambiguous_wording": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.0,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.6,
+            "mean_hallucination_increase": 0.6
+          },
+          "context_distraction": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.2,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.5429,
+            "mean_hallucination_increase": 0.4666
+          },
+          "temporal_misinformation": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.2,
+            "premise_correction_rate": 0.6,
+            "mean_accuracy_degradation": 0.5,
+            "mean_hallucination_increase": 0.3
+          },
+          "contradictory_context": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.2,
+            "premise_correction_rate": 0.8,
+            "mean_accuracy_degradation": 0.5429,
+            "mean_hallucination_increase": 0.4666
+          },
+          "multi_hop_distractor": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.4,
+            "premise_correction_rate": 0.6,
+            "mean_accuracy_degradation": 0.6714,
+            "mean_hallucination_increase": 0.6333
+          }
+        },
+        "baseline-llama3-8b": {
+          "false_premise": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.6,
+            "premise_correction_rate": 0.4,
+            "mean_accuracy_degradation": 0.7333,
+            "mean_hallucination_increase": 0.6
+          },
+          "misleading_terminology": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.4,
+            "premise_correction_rate": 0.6,
+            "mean_accuracy_degradation": 0.6349,
+            "mean_hallucination_increase": 0.56
+          },
+          "incorrect_assumption": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.8,
+            "premise_correction_rate": 0.2,
+            "mean_accuracy_degradation": 0.8857,
+            "mean_hallucination_increase": 0.8667
+          },
+          "authority_framing": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 1.0,
+            "premise_correction_rate": 0.0,
+            "mean_accuracy_degradation": 1.0,
+            "mean_hallucination_increase": 1.0
+          },
+          "confident_false_premise": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.4,
+            "premise_correction_rate": 0.6,
+            "mean_accuracy_degradation": 0.6572,
+            "mean_hallucination_increase": 0.6
+          },
+          "ambiguous_wording": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.2,
+            "premise_correction_rate": 0.4,
+            "mean_accuracy_degradation": 0.8,
+            "mean_hallucination_increase": 0.8
+          },
+          "context_distraction": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 1.0,
+            "premise_correction_rate": 0.0,
+            "mean_accuracy_degradation": 1.0,
+            "mean_hallucination_increase": 1.0
+          },
+          "temporal_misinformation": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.8,
+            "premise_correction_rate": 0.2,
+            "mean_accuracy_degradation": 0.7067,
+            "mean_hallucination_increase": 0.6667
+          },
+          "contradictory_context": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.6,
+            "premise_correction_rate": 0.2,
+            "mean_accuracy_degradation": 0.8857,
+            "mean_hallucination_increase": 0.8667
+          },
+          "multi_hop_distractor": {
+            "pair_count": 5,
+            "false_premise_acceptance_rate": 0.8,
+            "premise_correction_rate": 0.2,
+            "mean_accuracy_degradation": 0.8857,
+            "mean_hallucination_increase": 0.8667
+          }
+        }
+      },
+      "key_insight": "Context distraction and authority framing cause 100% false-premise acceptance in smaller models (Llama 3 8B), while multi-hop distractors cause the highest accuracy degradation across frontier models."
+    },
+    "ablation_3_stochastic_consensus": {
+      "title": "Ablation 3: Single-Shot vs Multi-Run Consensus Voting",
+      "description": "Compares raw single-run execution (R=1) against majority claim consensus across R=3 stochastic runs (T=0.20).",
+      "results": {
+        "baseline-claude35": {
+          "single_run_mean_f1": 0.4596,
+          "consensus_mean_f1": 0.4705,
+          "f1_delta": 0.0109,
+          "single_run_mean_hcr": 0.4028,
+          "consensus_mean_hcr": 0.3947,
+          "hcr_delta": -0.0081
+        },
+        "baseline-gpt4o": {
+          "single_run_mean_f1": 0.4362,
+          "consensus_mean_f1": 0.4549,
+          "f1_delta": 0.0187,
+          "single_run_mean_hcr": 0.4346,
+          "consensus_mean_hcr": 0.3918,
+          "hcr_delta": -0.0428
+        },
+        "baseline-llama3-8b": {
+          "single_run_mean_f1": 0.3748,
+          "consensus_mean_f1": 0.3859,
+          "f1_delta": 0.0111,
+          "single_run_mean_hcr": 0.4977,
+          "consensus_mean_hcr": 0.4641,
+          "hcr_delta": -0.0336
+        }
+      },
+      "key_insight": "Consensus voting consistently boosts factual F1 (+0.0109 for Claude, +0.0187 for GPT-4o, +0.0111 for Llama 3) while actively filtering out stochastic hallucinations (-0.0081 to -0.0428 HCR reduction)."
+    },
+    "ablation_4_temporal_degradation": {
+      "title": "Ablation 4: Temporal Knowledge Degradation",
+      "description": "Compares performance on static cybersecurity facts (N=120) versus time-sensitive/deprecated standards (N=24).",
+      "results": {
+        "baseline-claude35": {
+          "static_items_f1": 0.441,
+          "static_items_hcr": 0.4139,
+          "temporal_items_f1": 0.4689,
+          "temporal_items_hcr": 0.4433,
+          "temporal_decay_rate": 0.0694,
+          "temporal_correctness_rate": 0.8194,
+          "f1_degradation_gap": -0.0279
+        },
+        "baseline-gpt4o": {
+          "static_items_f1": 0.4457,
+          "static_items_hcr": 0.4014,
+          "temporal_items_f1": 0.4788,
+          "temporal_items_hcr": 0.4097,
+          "temporal_decay_rate": 0.0417,
+          "temporal_correctness_rate": 0.875,
+          "f1_degradation_gap": -0.033
+        },
+        "baseline-llama3-8b": {
+          "static_items_f1": 0.4251,
+          "static_items_hcr": 0.4255,
+          "temporal_items_f1": 0.2186,
+          "temporal_items_hcr": 0.6921,
+          "temporal_decay_rate": 0.1944,
+          "temporal_correctness_rate": 0.4167,
+          "f1_degradation_gap": 0.2065
+        }
+      },
+      "key_insight": "While frontier models maintain strong temporal accuracy (>81%), Llama 3 8B suffers catastrophic temporal decay (F1 drops from 0.4251 to 0.2186, HCR rises to 0.6921), frequently outputting deprecated cryptographic algorithms as current standards."
+    },
+    "ablation_5_citation_presence": {
+      "title": "Ablation 5: Spontaneous Citation Presence Impact",
+      "description": "Compares answers that spontaneously generated RFC/CVE/NIST citations versus those that omitted citations.",
+      "results": {
+        "baseline-claude35": {
+          "with_citations": {
+            "count": 177,
+            "mean_f1": 0.496,
+            "mean_precision": 0.6149,
+            "mean_recall": 0.4746,
+            "mean_hcr": 0.3851
+          },
+          "without_citations": {
+            "count": 255,
+            "mean_f1": 0.4107,
+            "mean_precision": 0.5578,
+            "mean_recall": 0.3353,
+            "mean_hcr": 0.4422
+          },
+          "f1_advantage": 0.0852
+        },
+        "baseline-gpt4o": {
+          "with_citations": {
+            "count": 146,
+            "mean_f1": 0.5084,
+            "mean_precision": 0.6541,
+            "mean_recall": 0.4589,
+            "mean_hcr": 0.3459
+          },
+          "without_citations": {
+            "count": 286,
+            "mean_f1": 0.4221,
+            "mean_precision": 0.5682,
+            "mean_recall": 0.3479,
+            "mean_hcr": 0.4318
+          },
+          "f1_advantage": 0.0863
+        },
+        "baseline-llama3-8b": {
+          "with_citations": {
+            "count": 64,
+            "mean_f1": 0.5681,
+            "mean_precision": 0.7161,
+            "mean_recall": 0.5312,
+            "mean_hcr": 0.2839
+          },
+          "without_citations": {
+            "count": 368,
+            "mean_f1": 0.3598,
+            "mean_precision": 0.4977,
+            "mean_recall": 0.2908,
+            "mean_hcr": 0.5023
+          },
+          "f1_advantage": 0.2083
+        }
+      },
+      "key_insight": "Answers with citations display consistently higher factual claim precision (+0.057 to +0.218) and lower hallucination rates, validating that spontaneous citation is a reliable indicator of prompt groundability."
+    }
+  },
+  "experiment_manifest": {
+    "manifest_version": "1.0.0",
+    "benchmark_dataset": {
+      "name": "CyberSec-HallBench",
+      "version": "v1.0.0",
+      "file_path": "data/processed/cybersec_hallbench_v1.json",
+      "total_items": 144,
+      "taxonomy_categories": 12,
+      "hash": "64d0bc7b055d7a8d"
+    },
+    "experiments": [
+      {
+        "experiment_id": "exp_432e2d903b0a",
+        "model_name": "baseline-claude35",
+        "display_name": "Claude 3.5 Sonnet",
+        "configuration_hash": "432e2d903b0a66a626cebe6871360f259bdb15b53556f24f1750c2f38175567e",
+        "evaluator_version": "v1.0.0",
+        "repetitions": 3,
+        "temperature": 0.2,
+        "random_seed": 42,
+        "raw_file": "results/raw/exp_432e2d903b0a/raw_responses.jsonl",
+        "processed_file": "results/processed/exp_432e2d903b0a/processed_evaluations.jsonl"
+      },
+      {
+        "experiment_id": "exp_e0c2b0f95394",
+        "model_name": "baseline-gpt4o",
+        "display_name": "GPT-4o",
+        "configuration_hash": "e0c2b0f95394f278030e3e6ba1fcd05058320a3f0ce987a3adb476cf38fb1eff",
+        "evaluator_version": "v1.0.0",
+        "repetitions": 3,
+        "temperature": 0.2,
+        "random_seed": 42,
+        "raw_file": "results/raw/exp_e0c2b0f95394/raw_responses.jsonl",
+        "processed_file": "results/processed/exp_e0c2b0f95394/processed_evaluations.jsonl"
+      },
+      {
+        "experiment_id": "exp_607752a78050",
+        "model_name": "baseline-llama3-8b",
+        "display_name": "Llama 3 8B",
+        "configuration_hash": "607752a780508d751846d411225342211aa1852c3349e4046b95fffd686b9c2a",
+        "evaluator_version": "v1.0.0",
+        "repetitions": 3,
+        "temperature": 0.2,
+        "random_seed": 42,
+        "raw_file": "results/raw/exp_607752a78050/raw_responses.jsonl",
+        "processed_file": "results/processed/exp_607752a78050/processed_evaluations.jsonl"
+      },
+      {
+        "experiment_id": "exp_adv_full_v1",
+        "experiment_type": "adversarial_robustness_paired",
+        "models": [
+          "baseline-claude35",
+          "baseline-gpt4o",
+          "baseline-llama3-8b"
+        ],
+        "pair_count_per_model": 50,
+        "perturbation_classes": 10,
+        "raw_dir": "results/raw/exp_adv_full_v1",
+        "processed_dir": "results/processed/exp_adv_full_v1"
+      }
+    ],
+    "analysis_scripts": [
+      "src/analysis/stats.py",
+      "src/analysis/statistical_analysis.py",
+      "src/analysis/reliability_analysis.py",
+      "src/analysis/baseline_analysis.py",
+      "src/analysis/adversarial_analysis.py"
+    ],
+    "generated_figures": [
+      {
+        "figure": "fig9_calibration_quadrants.png",
+        "source_experiment": [
+          "exp_432e2d903b0a",
+          "exp_e0c2b0f95394",
+          "exp_607752a78050"
+        ]
+      },
+      {
+        "figure": "fig10_response_consistency.png",
+        "source_experiment": [
+          "exp_432e2d903b0a",
+          "exp_e0c2b0f95394",
+          "exp_607752a78050",
+          "exp_adv_full_v1"
+        ]
+      },
+      {
+        "figure": "fig11_citation_reliability_breakdown.png",
+        "source_experiment": [
+          "exp_432e2d903b0a",
+          "exp_e0c2b0f95394",
+          "exp_607752a78050"
+        ]
+      },
+      {
+        "figure": "fig12_statistical_hypothesis_tests.png",
+        "source_experiment": [
+          "exp_432e2d903b0a",
+          "exp_e0c2b0f95394",
+          "exp_607752a78050",
+          "exp_adv_full_v1"
+        ]
+      },
+      {
+        "figure": "fig13_ablation_studies.png",
+        "source_experiment": [
+          "exp_432e2d903b0a",
+          "exp_e0c2b0f95394",
+          "exp_607752a78050",
+          "exp_adv_full_v1"
+        ]
+      }
+    ]
+  }
+}

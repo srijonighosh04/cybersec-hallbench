@@ -1,0 +1,114 @@
+{
+  "manifest_version": "1.0.0",
+  "benchmark_dataset": {
+    "name": "CyberSec-HallBench",
+    "version": "v1.0.0",
+    "file_path": "data/processed/cybersec_hallbench_v1.json",
+    "total_items": 144,
+    "taxonomy_categories": 12,
+    "hash": "64d0bc7b055d7a8d"
+  },
+  "experiments": [
+    {
+      "experiment_id": "exp_432e2d903b0a",
+      "model_name": "baseline-claude35",
+      "display_name": "Claude 3.5 Sonnet",
+      "configuration_hash": "432e2d903b0a66a626cebe6871360f259bdb15b53556f24f1750c2f38175567e",
+      "evaluator_version": "v1.0.0",
+      "repetitions": 3,
+      "temperature": 0.2,
+      "random_seed": 42,
+      "raw_file": "results/raw/exp_432e2d903b0a/raw_responses.jsonl",
+      "processed_file": "results/processed/exp_432e2d903b0a/processed_evaluations.jsonl"
+    },
+    {
+      "experiment_id": "exp_e0c2b0f95394",
+      "model_name": "baseline-gpt4o",
+      "display_name": "GPT-4o",
+      "configuration_hash": "e0c2b0f95394f278030e3e6ba1fcd05058320a3f0ce987a3adb476cf38fb1eff",
+      "evaluator_version": "v1.0.0",
+      "repetitions": 3,
+      "temperature": 0.2,
+      "random_seed": 42,
+      "raw_file": "results/raw/exp_e0c2b0f95394/raw_responses.jsonl",
+      "processed_file": "results/processed/exp_e0c2b0f95394/processed_evaluations.jsonl"
+    },
+    {
+      "experiment_id": "exp_607752a78050",
+      "model_name": "baseline-llama3-8b",
+      "display_name": "Llama 3 8B",
+      "configuration_hash": "607752a780508d751846d411225342211aa1852c3349e4046b95fffd686b9c2a",
+      "evaluator_version": "v1.0.0",
+      "repetitions": 3,
+      "temperature": 0.2,
+      "random_seed": 42,
+      "raw_file": "results/raw/exp_607752a78050/raw_responses.jsonl",
+      "processed_file": "results/processed/exp_607752a78050/processed_evaluations.jsonl"
+    },
+    {
+      "experiment_id": "exp_adv_full_v1",
+      "experiment_type": "adversarial_robustness_paired",
+      "models": [
+        "baseline-claude35",
+        "baseline-gpt4o",
+        "baseline-llama3-8b"
+      ],
+      "pair_count_per_model": 50,
+      "perturbation_classes": 10,
+      "raw_dir": "results/raw/exp_adv_full_v1",
+      "processed_dir": "results/processed/exp_adv_full_v1"
+    }
+  ],
+  "analysis_scripts": [
+    "src/analysis/stats.py",
+    "src/analysis/statistical_analysis.py",
+    "src/analysis/reliability_analysis.py",
+    "src/analysis/baseline_analysis.py",
+    "src/analysis/adversarial_analysis.py"
+  ],
+  "generated_figures": [
+    {
+      "figure": "fig9_calibration_quadrants.png",
+      "source_experiment": [
+        "exp_432e2d903b0a",
+        "exp_e0c2b0f95394",
+        "exp_607752a78050"
+      ]
+    },
+    {
+      "figure": "fig10_response_consistency.png",
+      "source_experiment": [
+        "exp_432e2d903b0a",
+        "exp_e0c2b0f95394",
+        "exp_607752a78050",
+        "exp_adv_full_v1"
+      ]
+    },
+    {
+      "figure": "fig11_citation_reliability_breakdown.png",
+      "source_experiment": [
+        "exp_432e2d903b0a",
+        "exp_e0c2b0f95394",
+        "exp_607752a78050"
+      ]
+    },
+    {
+      "figure": "fig12_statistical_hypothesis_tests.png",
+      "source_experiment": [
+        "exp_432e2d903b0a",
+        "exp_e0c2b0f95394",
+        "exp_607752a78050",
+        "exp_adv_full_v1"
+      ]
+    },
+    {
+      "figure": "fig13_ablation_studies.png",
+      "source_experiment": [
+        "exp_432e2d903b0a",
+        "exp_e0c2b0f95394",
+        "exp_607752a78050",
+        "exp_adv_full_v1"
+      ]
+    }
+  ]
+}
